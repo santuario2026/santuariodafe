@@ -83,7 +83,7 @@
               Rifas
             </button>
             <button id="pub-tab-facaparte" onclick="switchPublicTab('facaparte')" class="py-5 border-b-2 border-transparent hover:text-slate-200 transition">
-              Faça Parte
+              Contatos
             </button>
           </nav>
 
@@ -229,8 +229,28 @@
       <!-- 4. FAÇA PARTE (VISITANTE) -->
       <section id="view-facaparte" style="display:none;" class="max-w-3xl mx-auto flex flex-col gap-5">
         <div class="text-center py-2">
-          <h2 class="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-white">FAÇA PARTE</h2>
+          <h2 class="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-white">CONTATOS</h2>
           <p class="text-xs sm:text-sm text-slate-400 mt-1.5">Entre em contato com nossos líderes e responsáveis.</p>
+        </div>
+
+        <div id="public-instagram-wrap" style="display:none;" class="card-dark p-4 flex items-center justify-between gap-4 border border-pink-500/40">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-mono-tech uppercase text-pink-300">Rede Oficial</p>
+              <p class="text-sm sm:text-base font-bold text-white truncate">Instagram da Igreja</p>
+            </div>
+          </div>
+          <a id="public-instagram-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Acessar Instagram da Igreja" class="px-4 py-2 border border-pink-500/60 bg-pink-500/15 hover:bg-pink-500/25 text-pink-200 text-xs font-mono-tech font-bold uppercase tracking-wider flex items-center gap-2 shrink-0 transition">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+            <span>Acessar</span>
+          </a>
         </div>
 
         <div id="public-contatos-list" class="flex flex-col gap-2.5"></div>
@@ -265,7 +285,7 @@
               <span>🎟</span> Rifas
             </button>
             <button id="side-btn-facaparte" onclick="switchAdminSection('facaparte')" class="flex items-center gap-2.5 px-3.5 py-2.5 border border-transparent text-slate-400 hover:text-white text-left shrink-0 transition">
-              <span>👥</span> Faça Parte
+              <span>👥</span> Contatos
             </button>
             <button id="side-btn-layout" onclick="switchAdminSection('layout')" class="flex items-center gap-2.5 px-3.5 py-2.5 border border-transparent text-slate-400 hover:text-white text-left shrink-0 transition">
               <span>🖼</span> Layout & Aparência
@@ -412,7 +432,16 @@
           </div>
 
           <div class="card-dark p-6">
-            <h3 class="text-base font-bold text-white border-b border-slate-800 pb-3 mb-4">Recado Opcional na Aba Faça Parte</h3>
+            <h3 class="text-base font-bold text-white border-b border-slate-800 pb-3 mb-4">Instagram da Igreja (Ícone na Aba Contatos)</h3>
+            <form onsubmit="saveInstagramLink(event)" class="flex flex-col sm:flex-row gap-3">
+              <input id="cfg-instagram-url" type="text" placeholder="Ex: https://instagram.com/santuariodafe ou @santuariodafe" class="flex-1 px-3.5 py-2.5 bg-slate-950 border border-slate-700 text-xs text-white" />
+              <button type="submit" class="px-5 py-2.5 bg-destaque text-slate-950 text-xs font-bold uppercase shrink-0">Salvar Instagram</button>
+            </form>
+            <p class="text-[11px] text-slate-400 mt-2">Deixe em branco e salve caso queira ocultar o ícone do Instagram na aba Contatos.</p>
+          </div>
+
+          <div class="card-dark p-6">
+            <h3 class="text-base font-bold text-white border-b border-slate-800 pb-3 mb-4">Recado Opcional na Aba Contatos</h3>
             <form onsubmit="saveFacaParteNote(event)" class="flex flex-col gap-3">
               <textarea id="cfg-facaparte-note" rows="2" placeholder="Deixe em branco para não exibir nada abaixo dos contatos..." class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 text-xs text-white"></textarea>
               <button type="submit" class="self-end px-5 py-2 bg-white text-slate-950 text-xs font-bold">Salvar Recado</button>
@@ -994,6 +1023,7 @@ function showToast(msg) {
         document.getElementById("cfg-church-sub").value = sub;
         document.getElementById("cfg-church-history").value = history;
         document.getElementById("cfg-facaparte-note").value = siteConfig.facaparte_note || "";
+        document.getElementById("cfg-instagram-url").value = siteConfig.instagram_url || "";
         if (siteConfig.color_primary) document.getElementById("cfg-color-primary").value = siteConfig.color_primary;
         if (siteConfig.color_accent) document.getElementById("cfg-color-accent").value = siteConfig.color_accent;
       }
@@ -2179,7 +2209,23 @@ function showToast(msg) {
       return `https://wa.me/${withCountry}`;
     }
 
+    function normalizeInstagramUrl(raw) {
+      const val = (raw || "").trim();
+      if (!val) return "";
+      if (val.startsWith("http://") || val.startsWith("https://")) return val;
+      const handle = val.replace(/^@+/, "");
+      return `https://www.instagram.com/${handle}`;
+    }
+
     function renderPublicContatos() {
+      const instaUrl = normalizeInstagramUrl(siteConfig.instagram_url);
+      if (instaUrl) {
+        document.getElementById("public-instagram-link").href = instaUrl;
+        showEl("public-instagram-wrap", true, "flex");
+      } else {
+        showEl("public-instagram-wrap", false);
+      }
+
       const list = document.getElementById("public-contatos-list");
       list.innerHTML = contatosList.length
         ? contatosList.map(c => `
@@ -2231,9 +2277,22 @@ function showToast(msg) {
     async function deleteContato(id) {
       if (!isAuthenticated() || !confirm("Remover este contato?")) return;
       await sb.from("igreja_contatos").delete().eq("id", id);
-      await logMinistroAction("Removeu contato de Faça Parte");
+      await logMinistroAction("Removeu contato da aba Contatos");
       await refreshAllData(false);
       showToast("Removido.");
+    }
+
+    async function saveInstagramLink(e) {
+      e.preventDefault();
+      if (!isAuthenticated()) return;
+      const val = document.getElementById("cfg-instagram-url").value.trim();
+      const { error } = await sb.from("igreja_config").upsert([{
+        chave: "instagram_url", valor: val, alterado_por: currentMinistro.nome, atualizado_em: new Date().toISOString()
+      }]);
+      if (error) return showToast("Erro: " + error.message);
+      await logMinistroAction(val ? `Atualizou link do Instagram (${val})` : "Removeu link do Instagram");
+      await refreshAllData(false);
+      showToast(val ? "Link do Instagram salvo." : "Instagram ocultado.");
     }
 
     async function saveFacaParteNote(e) {
