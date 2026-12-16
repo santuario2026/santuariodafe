@@ -68,12 +68,48 @@
       position: relative;
       overflow: hidden;
       border-radius: 14px 14px 0 0;
+      height: 14rem;
     }
-    .destaque-media-wrap img {
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    .destaque-slides-rail {
+      display: flex;
+      height: 100%;
+      width: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
     }
-    .destaque-card:hover .destaque-media-wrap img {
-      transform: scale(1.06);
+    .destaque-slides-rail img {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .destaque-card:hover .destaque-slides-rail img {
+      transform: scale(1.04);
+    }
+    .carousel-viewport {
+      overflow: hidden;
+      width: 100%;
+    }
+    .carousel-sliding-track {
+      display: flex;
+      gap: 1.5rem;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .carousel-slide-item {
+      flex: 0 0 100%;
+      min-width: 0;
+    }
+    @media (min-width: 640px) {
+      .carousel-slide-item {
+        flex: 0 0 calc((100% - 1.5rem) / 2);
+      }
+    }
+    @media (min-width: 1024px) {
+      .carousel-slide-item {
+        flex: 0 0 calc((100% - 3rem) / 3);
+      }
     }
     /* Efeito holofote seguindo o mouse */
     .spotlight-card {
@@ -151,25 +187,68 @@
     .animate-view-in {
       animation: fadeSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    /* Mascote Jesus saindo suavemente do canto inferior direito */
-    @keyframes jesusPeek {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-6px) rotate(-1.5deg); }
+    /* Bonequinho de Jesus saindo da borda direita com balão Fale Conosco */
+    @keyframes jesusEdgePeek {
+      0%, 100% { transform: translateX(0px) rotate(-3deg); }
+      50% { transform: translateX(-8px) rotate(-6deg); }
     }
     .jesus-widget {
       position: fixed;
-      right: 12px;
-      bottom: 14px;
+      right: -14px;
+      bottom: 24px;
       z-index: 35;
-      animation: jesusPeek 4.2s ease-in-out infinite;
+      display: flex;
+      align-items: center;
+      pointer-events: none;
     }
-    .jesus-trigger {
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    .jesus-figure-btn {
+      pointer-events: auto;
+      background: transparent;
+      border: none;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.65));
+      animation: jesusEdgePeek 3.8s ease-in-out infinite;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
     }
-    .jesus-trigger:hover {
-      transform: translateY(-4px) scale(1.03);
-      border-color: var(--cor-destaque);
-      box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.75);
+    .jesus-figure-btn:hover {
+      animation-play-state: paused;
+      transform: translateX(-16px) rotate(-4deg) scale(1.05);
+      filter: drop-shadow(0 16px 26px color-mix(in srgb, var(--cor-destaque) 45%, rgba(0, 0, 0, 0.8)));
+    }
+    .jesus-speech-bubble {
+      position: relative;
+      background: #ffffff;
+      color: #0f172a;
+      border: 2px solid var(--cor-destaque);
+      border-radius: 16px 16px 4px 16px;
+      padding: 7px 12px;
+      margin-right: -6px;
+      margin-bottom: 26px;
+      box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.55);
+      white-space: nowrap;
+      transition: transform 0.25s ease;
+    }
+    .jesus-dismiss-btn {
+      pointer-events: auto;
+      position: absolute;
+      top: -8px;
+      left: -8px;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border: 1px solid rgba(255,255,255,0.25);
+      font-size: 11px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 2;
     }
     /* Números de rifa e células do calendário */
     .rifa-num-cell, .cal-day-cell {
@@ -258,6 +337,23 @@
           </p>
         </div>
 
+        <!-- AVISO PRINCIPAL (APARECE SOMENTE QUANDO HÁ AVISO CONFIGURADO) -->
+        <div id="public-aviso-wrap" style="display:none;" class="max-w-5xl mx-auto w-full animate-view-in">
+          <div class="card-dark overflow-hidden border border-amber-400/40 shadow-2xl grid md:grid-cols-12">
+            <div id="public-aviso-img-col" class="md:col-span-7 bg-slate-950/70">
+              <img id="public-aviso-img" src="" alt="Aviso da Igreja" class="w-full h-64 sm:h-80 md:h-full max-h-[420px] object-cover" />
+            </div>
+            <div id="public-aviso-text-col" class="md:col-span-5 p-6 sm:p-8 flex flex-col justify-center gap-3">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-destaque">
+                <span class="w-2 h-2 rounded-full bg-destaque animate-pulse"></span>
+                Aviso Importante
+              </span>
+              <h2 id="public-aviso-title" class="text-xl sm:text-2xl font-extrabold text-white leading-snug"></h2>
+              <p id="public-aviso-text" class="text-sm sm:text-base text-slate-200/95 leading-relaxed whitespace-pre-line"></p>
+            </div>
+          </div>
+        </div>
+
         <div class="max-w-3xl mx-auto w-full">
           <p class="text-xs font-semibold uppercase tracking-[0.18em] text-destaque mb-1">Sobre nós</p>
           <h2 class="text-2xl sm:text-3xl font-bold text-white mb-5">Nossa História & Missão</h2>
@@ -294,7 +390,9 @@
           </div>
 
           <div class="destaque-transparent-stage relative">
-            <div id="carousel-track" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            <div class="carousel-viewport">
+              <div id="carousel-track" class="carousel-sliding-track"></div>
+            </div>
             <div id="carousel-dots" class="flex justify-center gap-2 mt-6"></div>
           </div>
         </div>
@@ -632,24 +730,57 @@
                 <textarea id="cfg-church-history" rows="3" class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 text-xs text-white"></textarea>
               </div>
 
-              <div class="bg-slate-950/70 border border-slate-800 p-3.5 flex flex-col gap-2">
-                <div class="flex items-center justify-between">
-                  <label class="text-xs font-bold text-white">Foto 1 — Nossa História (opcional)</label>
-                  <button type="button" id="btn-clear-hist-1" style="display:none;" onclick="clearHistoryPhoto(1)" class="text-[11px] font-mono-tech text-red-400 hover:text-red-300">Remover</button>
+              <div class="sm:col-span-2 grid md:grid-cols-3 gap-3">
+                <div class="bg-slate-950/70 border border-slate-800 p-3.5 rounded-xl flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <label class="text-xs font-bold text-white">Foto 1 — Missão</label>
+                    <button type="button" id="btn-clear-hist-1" style="display:none;" onclick="clearHistoryPhoto(1)" class="text-[11px] font-mono-tech text-red-400 hover:text-red-300">Remover</button>
+                  </div>
+                  <select id="cfg-hist-pos-1" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 text-[11px] text-amber-300 rounded">
+                    <option value="top">Antes do 1º parágrafo</option>
+                    <option value="p1" selected>Após o 1º parágrafo</option>
+                    <option value="p2">Após o 2º parágrafo</option>
+                    <option value="p3">Após o 3º parágrafo</option>
+                    <option value="bottom">No final do texto</option>
+                  </select>
+                  <input id="cfg-hist-file-1" type="file" accept="image/*" onchange="handleHistoryPhotoUpload(event, 1)" class="w-full text-xs text-slate-300" />
+                  <input id="cfg-hist-url-1" type="text" placeholder="Ou cole o link da Foto 1..." class="w-full px-3 py-2 bg-slate-950 border border-slate-700 text-xs text-white rounded" />
+                  <img id="cfg-hist-prev-1" src="" alt="Prévia Foto 1" style="display:none;" class="h-24 w-full object-cover border border-slate-700 rounded mt-1" />
                 </div>
-                <input id="cfg-hist-file-1" type="file" accept="image/*" onchange="handleHistoryPhotoUpload(event, 1)" class="w-full text-xs text-slate-300" />
-                <input id="cfg-hist-url-1" type="text" placeholder="Ou cole o link da Foto 1..." class="w-full px-3 py-2 bg-slate-950 border border-slate-700 text-xs text-white" />
-                <img id="cfg-hist-prev-1" src="" alt="Prévia Foto 1" style="display:none;" class="h-28 w-full object-cover border border-slate-700 mt-1" />
-              </div>
 
-              <div class="bg-slate-950/70 border border-slate-800 p-3.5 flex flex-col gap-2">
-                <div class="flex items-center justify-between">
-                  <label class="text-xs font-bold text-white">Foto 2 — Nossa História (opcional)</label>
-                  <button type="button" id="btn-clear-hist-2" style="display:none;" onclick="clearHistoryPhoto(2)" class="text-[11px] font-mono-tech text-red-400 hover:text-red-300">Remover</button>
+                <div class="bg-slate-950/70 border border-slate-800 p-3.5 rounded-xl flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <label class="text-xs font-bold text-white">Foto 2 — Missão</label>
+                    <button type="button" id="btn-clear-hist-2" style="display:none;" onclick="clearHistoryPhoto(2)" class="text-[11px] font-mono-tech text-red-400 hover:text-red-300">Remover</button>
+                  </div>
+                  <select id="cfg-hist-pos-2" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 text-[11px] text-amber-300 rounded">
+                    <option value="top">Antes do 1º parágrafo</option>
+                    <option value="p1">Após o 1º parágrafo</option>
+                    <option value="p2" selected>Após o 2º parágrafo</option>
+                    <option value="p3">Após o 3º parágrafo</option>
+                    <option value="bottom">No final do texto</option>
+                  </select>
+                  <input id="cfg-hist-file-2" type="file" accept="image/*" onchange="handleHistoryPhotoUpload(event, 2)" class="w-full text-xs text-slate-300" />
+                  <input id="cfg-hist-url-2" type="text" placeholder="Ou cole o link da Foto 2..." class="w-full px-3 py-2 bg-slate-950 border border-slate-700 text-xs text-white rounded" />
+                  <img id="cfg-hist-prev-2" src="" alt="Prévia Foto 2" style="display:none;" class="h-24 w-full object-cover border border-slate-700 rounded mt-1" />
                 </div>
-                <input id="cfg-hist-file-2" type="file" accept="image/*" onchange="handleHistoryPhotoUpload(event, 2)" class="w-full text-xs text-slate-300" />
-                <input id="cfg-hist-url-2" type="text" placeholder="Ou cole o link da Foto 2..." class="w-full px-3 py-2 bg-slate-950 border border-slate-700 text-xs text-white" />
-                <img id="cfg-hist-prev-2" src="" alt="Prévia Foto 2" style="display:none;" class="h-28 w-full object-cover border border-slate-700 mt-1" />
+
+                <div class="bg-slate-950/70 border border-slate-800 p-3.5 rounded-xl flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <label class="text-xs font-bold text-white">Foto 3 — Missão</label>
+                    <button type="button" id="btn-clear-hist-3" style="display:none;" onclick="clearHistoryPhoto(3)" class="text-[11px] font-mono-tech text-red-400 hover:text-red-300">Remover</button>
+                  </div>
+                  <select id="cfg-hist-pos-3" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 text-[11px] text-amber-300 rounded">
+                    <option value="top">Antes do 1º parágrafo</option>
+                    <option value="p1">Após o 1º parágrafo</option>
+                    <option value="p2">Após o 2º parágrafo</option>
+                    <option value="p3">Após o 3º parágrafo</option>
+                    <option value="bottom" selected>No final do texto</option>
+                  </select>
+                  <input id="cfg-hist-file-3" type="file" accept="image/*" onchange="handleHistoryPhotoUpload(event, 3)" class="w-full text-xs text-slate-300" />
+                  <input id="cfg-hist-url-3" type="text" placeholder="Ou cole o link da Foto 3..." class="w-full px-3 py-2 bg-slate-950 border border-slate-700 text-xs text-white rounded" />
+                  <img id="cfg-hist-prev-3" src="" alt="Prévia Foto 3" style="display:none;" class="h-24 w-full object-cover border border-slate-700 rounded mt-1" />
+                </div>
               </div>
 
               <div>
@@ -664,6 +795,42 @@
               <button type="submit" class="btn-dynamic sm:col-span-2 py-3 bg-destaque text-slate-950 text-xs font-bold uppercase tracking-wider">
                 Aplicar Fundo, Paleta & Localização
               </button>
+            </form>
+          </div>
+
+          <!-- GERENCIAR AVISO NA PÁGINA PRINCIPAL -->
+          <div class="card-dark p-6">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-5">
+              <div>
+                <h3 class="text-base font-bold text-white">Aviso em Destaque na Página Principal</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Exibe uma foto grande com texto no topo da página. Se estiver vazio, nada aparece para os visitantes.</p>
+              </div>
+              <button type="button" id="btn-clear-aviso" style="display:none;" onclick="clearMainAviso()" class="px-3 py-1.5 border border-red-700/70 text-red-300 text-xs font-mono-tech rounded-lg">
+                Remover Aviso
+              </button>
+            </div>
+            <form onsubmit="saveMainAviso(event)" class="grid md:grid-cols-2 gap-4">
+              <div class="flex flex-col gap-2.5">
+                <label class="text-xs font-bold text-white">Foto Grande do Aviso (opcional)</label>
+                <input id="cfg-aviso-file" type="file" accept="image/*" onchange="handleAvisoPhotoUpload(event)" class="w-full text-xs text-slate-300" />
+                <input id="cfg-aviso-url" type="text" placeholder="Ou cole o link da foto do aviso..." class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 text-xs text-white rounded-lg" />
+                <img id="cfg-aviso-prev" src="" alt="Prévia do Aviso" style="display:none;" class="h-36 w-full object-cover border border-slate-700 rounded-xl mt-1" />
+              </div>
+              <div class="flex flex-col justify-between gap-3">
+                <div class="flex flex-col gap-3">
+                  <div>
+                    <label class="block text-xs text-slate-400 mb-1">Título do Aviso</label>
+                    <input id="cfg-aviso-title" type="text" placeholder="Ex: Congresso de Jovens neste Sábado!" class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 text-xs text-white rounded-lg" />
+                  </div>
+                  <div>
+                    <label class="block text-xs text-slate-400 mb-1">Texto do Aviso</label>
+                    <textarea id="cfg-aviso-text" rows="4" placeholder="Escreva os detalhes, horário ou convite..." class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 text-xs text-white rounded-lg"></textarea>
+                  </div>
+                </div>
+                <button type="submit" class="btn-dynamic self-end px-6 py-2.5 bg-destaque text-slate-950 text-xs font-bold uppercase tracking-wider">
+                  Publicar Aviso Principal
+                </button>
+              </div>
             </form>
           </div>
         </section>
@@ -936,33 +1103,40 @@
       </div>
     </div>
 
-    <!-- MASCOTE / ILUSTRAÇÃO DE JESUS NO CANTO COM "FALE CONOSCO" -->
-    <div id="jesus-contact-widget" class="jesus-widget flex items-end gap-2">
-      <button type="button" onclick="dismissJesusWidget()" title="Minimizar" aria-label="Minimizar Fale Conosco" class="mb-2 w-6 h-6 rounded-full bg-slate-900/90 border border-white/15 text-slate-300 hover:text-white text-xs flex items-center justify-center shadow">
-        ×
-      </button>
-      <button type="button" onclick="switchPublicTab('facaparte')" class="jesus-trigger flex items-center gap-2.5 bg-slate-900/92 backdrop-blur-md border border-white/15 px-3.5 py-2.5 rounded-2xl text-left shadow-xl">
-        <div class="flex flex-col">
-          <span class="text-[10px] font-semibold uppercase tracking-wider text-destaque">Precisa de ajuda?</span>
-          <span class="text-xs sm:text-sm font-bold text-white leading-tight">Fale Conosco</span>
-        </div>
-        <svg class="w-11 h-12 shrink-0" viewBox="0 0 64 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <!-- Cabelo longo suave -->
-          <path d="M18 22C18 11 25 6 32 6C39 6 46 11 46 22C47 32 45 40 42 44H22C19 40 17 32 18 22Z" fill="#5c3a21"/>
-          <!-- Rosto acolhedor -->
-          <path d="M22 21C22 14 26 11 32 11C38 11 42 14 42 21C42 28 38 33 32 33C26 33 22 28 22 21Z" fill="#f3c69f"/>
-          <!-- Barba suave -->
-          <path d="M23 24C24 31 28 35 32 35C36 35 40 31 41 24C39 27 36 28 32 28C28 28 25 27 23 24Z" fill="#6b4428"/>
-          <!-- Olhos e sorriso -->
-          <circle cx="28.5" cy="20.5" r="1.4" fill="#1e293b"/>
-          <circle cx="35.5" cy="20.5" r="1.4" fill="#1e293b"/>
-          <path d="M29.5 25.5C30.8 27 33.2 27 34.5 25.5" stroke="#9a5b3c" stroke-width="1.5" stroke-linecap="round"/>
-          <!-- Túnica clara e manto -->
-          <path d="M16 70C17 48 23 38 32 38C41 38 47 48 48 70H16Z" fill="#f8fafc"/>
-          <path d="M16 70C16 52 20 42 26 39L24 70H16Z" fill="#38bdf8" fill-opacity="0.85"/>
-          <path d="M48 70C48 52 44 42 38 39L40 70H48Z" fill="#0284c7" fill-opacity="0.85"/>
-        </svg>
-      </button>
+    <!-- BONEQUINHO DE JESUS SAINDO PELA METADE DA BORDA DIREITA -->
+    <div id="jesus-contact-widget" class="jesus-widget">
+      <div class="relative flex items-center">
+        <button type="button" onclick="dismissJesusWidget()" title="Minimizar" aria-label="Minimizar Fale Conosco" class="jesus-dismiss-btn">
+          ×
+        </button>
+        <button type="button" onclick="switchPublicTab('facaparte')" aria-label="Fale Conosco" class="jesus-figure-btn">
+          <div class="jesus-speech-bubble">
+            <span class="block text-[9px] font-bold uppercase tracking-wider text-amber-600 leading-none">Fale</span>
+            <span class="block text-xs font-extrabold text-slate-900 leading-tight">Conosco</span>
+          </div>
+          <!-- Bonequinho de Jesus saindo da borda direita -->
+          <svg class="w-16 h-24 shrink-0" viewBox="0 0 76 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Auréola suave -->
+            <ellipse cx="44" cy="14" rx="14" ry="4.5" stroke="#fbbf24" stroke-width="2.5" fill="rgba(251,191,36,0.16)"/>
+            <!-- Mão esquerda acenando para fora da borda -->
+            <path d="M24 58C15 53 10 47 12 42C14 38 19 41 24 47L31 53" fill="#f3c69f" stroke="#d99b6c" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- Cabelo longo -->
+            <path d="M27 32C27 19 35 14 44 14C53 14 61 19 61 32C62 44 59 54 55 58H33C29 54 26 44 27 32Z" fill="#5c3a21"/>
+            <!-- Rosto -->
+            <path d="M32 31C32 22 37 19 44 19C51 19 56 22 56 31C56 40 51 46 44 46C37 46 32 40 32 31Z" fill="#f3c69f"/>
+            <!-- Barba e bigode -->
+            <path d="M33 35C34 44 39 49 44 49C49 49 54 44 55 35C52 39 48 40 44 40C40 40 36 39 33 35Z" fill="#6b4428"/>
+            <!-- Olhos simpáticos e sorriso -->
+            <circle cx="39.5" cy="30.5" r="1.7" fill="#1e293b"/>
+            <circle cx="48.5" cy="30.5" r="1.7" fill="#1e293b"/>
+            <path d="M41 37C42.5 39 45.5 39 47 37" stroke="#9a5b3c" stroke-width="1.8" stroke-linecap="round"/>
+            <!-- Túnica branca e manto azul/dourado (metade saindo da borda direita) -->
+            <path d="M25 108C26 74 33 56 45 56C57 56 66 74 68 108H25Z" fill="#ffffff"/>
+            <path d="M25 108C25 80 30 62 38 57L35 108H25Z" fill="#38bdf8"/>
+            <path d="M46 56L54 108H68C66 74 58 58 46 56Z" fill="#f59e0b" fill-opacity="0.9"/>
+          </svg>
+        </button>
+      </div>
     </div>
 
     <footer class="border-t border-white/10 py-6 px-4 sm:px-8 text-center text-xs text-slate-400">
@@ -1005,8 +1179,8 @@
     let uploadedMediaDataUrls = [];
     let uploadedBgDataUrl = "";
     let uploadedPrizeDataUrl = "";
-    let uploadedHistoryPhoto1 = "";
-    let uploadedHistoryPhoto2 = "";
+    let uploadedHistoryPhotos = { 1: "", 2: "", 3: "" };
+    let uploadedAvisoPhoto = "";
     let carouselAutoTimer = null;
     let hoverSlideTimers = {};
     let hoverSlideIndexes = {};
@@ -1220,39 +1394,63 @@ function showToast(msg) {
       document.getElementById("hero-subtitle").textContent = sub;
       document.getElementById("footer-church-name").textContent = name;
 
-      const paragraphs = history.split("\n").map(p => p.trim()).filter(Boolean);
-      const histPhotos = [siteConfig.history_photo_1, siteConfig.history_photo_2]
-        .map(u => (u || "").trim())
-        .filter(Boolean);
+      // Aviso principal (exibe somente se tiver foto, título ou texto)
+      const avisoImg = (siteConfig.aviso_img || "").trim();
+      const avisoTitle = (siteConfig.aviso_title || "").trim();
+      const avisoText = (siteConfig.aviso_text || "").trim();
+      const avisoWrap = document.getElementById("public-aviso-wrap");
+      if (avisoImg || avisoTitle || avisoText) {
+        const imgCol = document.getElementById("public-aviso-img-col");
+        const textCol = document.getElementById("public-aviso-text-col");
+        const imgEl = document.getElementById("public-aviso-img");
+        if (avisoImg) {
+          imgEl.src = avisoImg;
+          imgCol.style.display = "block";
+          textCol.className = "md:col-span-5 p-6 sm:p-8 flex flex-col justify-center gap-3";
+        } else {
+          imgCol.style.display = "none";
+          textCol.className = "md:col-span-12 p-6 sm:p-8 flex flex-col justify-center gap-3";
+        }
+        document.getElementById("public-aviso-title").textContent = avisoTitle;
+        document.getElementById("public-aviso-title").style.display = avisoTitle ? "block" : "none";
+        document.getElementById("public-aviso-text").textContent = avisoText;
+        document.getElementById("public-aviso-text").style.display = avisoText ? "block" : "none";
+        avisoWrap.style.display = "block";
+      } else {
+        avisoWrap.style.display = "none";
+      }
 
-      const renderPhotoCard = (src, i) => `
+      // Nossa História & Missão com até 3 fotos posicionadas exatamente onde o usuário escolheu
+      const paragraphs = history.split("\n").map(p => p.trim()).filter(Boolean);
+      const renderPhotoCard = (src, idx) => `
         <figure class="history-photo-card spotlight-card p-2">
-          <img src="${src}" alt="Nossa História ${i + 1}" class="w-full h-72 sm:h-80 object-cover rounded-xl" />
+          <img src="${src}" alt="Nossa História ${idx}" class="w-full h-72 sm:h-80 object-cover rounded-xl" />
         </figure>`;
 
-      let storyHtml = "";
-      if (!histPhotos.length) {
-        storyHtml = paragraphs.map(p => `<p>${p}</p>`).join("");
-      } else if (histPhotos.length === 1) {
-        const mid = Math.max(1, Math.ceil(paragraphs.length / 2));
-        storyHtml = [
-          ...paragraphs.slice(0, mid).map(p => `<p>${p}</p>`),
-          renderPhotoCard(histPhotos[0], 0),
-          ...paragraphs.slice(mid).map(p => `<p>${p}</p>`)
-        ].join("");
-      } else {
-        // Intercala Foto 1 no meio do texto e Foto 2 mais abaixo para alongar a leitura com ritmo
-        const firstCut = Math.max(1, Math.ceil(paragraphs.length / 3));
-        const secondCut = Math.max(firstCut + 1, Math.ceil((paragraphs.length * 2) / 3));
-        storyHtml = [
-          ...paragraphs.slice(0, firstCut).map(p => `<p>${p}</p>`),
-          renderPhotoCard(histPhotos[0], 0),
-          ...paragraphs.slice(firstCut, secondCut).map(p => `<p>${p}</p>`),
-          renderPhotoCard(histPhotos[1], 1),
-          ...paragraphs.slice(secondCut).map(p => `<p>${p}</p>`)
-        ].join("");
-      }
-      document.getElementById("church-history-story").innerHTML = storyHtml;
+      const buckets = { top: [], p1: [], p2: [], p3: [], bottom: [] };
+      const defaultPositions = { 1: "p1", 2: "p2", 3: "bottom" };
+      [1, 2, 3].forEach(idx => {
+        const src = (siteConfig[`history_photo_${idx}`] || "").trim();
+        if (!src) return;
+        const pos = siteConfig[`history_photo_${idx}_pos`] || defaultPositions[idx];
+        const target = buckets[pos] ? pos : "bottom";
+        buckets[target].push(renderPhotoCard(src, idx));
+      });
+
+      const storyParts = [...buckets.top];
+      paragraphs.forEach((p, i) => {
+        storyParts.push(`<p>${p}</p>`);
+        const slotKey = `p${i + 1}`;
+        if (buckets[slotKey]) {
+          storyParts.push(...buckets[slotKey]);
+        }
+      });
+      // Se alguma foto foi marcada para p2 ou p3 mas o texto tem menos parágrafos, coloca antes do final
+      if (paragraphs.length < 2) storyParts.push(...buckets.p2);
+      if (paragraphs.length < 3) storyParts.push(...buckets.p3);
+      storyParts.push(...buckets.bottom);
+
+      document.getElementById("church-history-story").innerHTML = storyParts.join("");
 
       const addr = (siteConfig.church_address || "").trim();
       const mapsUrl = (siteConfig.church_maps_url || "").trim();
@@ -1290,12 +1488,16 @@ function showToast(msg) {
         if (siteConfig.color_primary) document.getElementById("cfg-color-primary").value = siteConfig.color_primary;
         if (siteConfig.color_accent) document.getElementById("cfg-color-accent").value = siteConfig.color_accent;
 
-        [1, 2].forEach(idx => {
+        const defaultPositions = { 1: "p1", 2: "p2", 3: "bottom" };
+        [1, 2, 3].forEach(idx => {
           const savedUrl = (siteConfig[`history_photo_${idx}`] || "").trim();
+          const savedPos = siteConfig[`history_photo_${idx}_pos`] || defaultPositions[idx];
           const urlInput = document.getElementById(`cfg-hist-url-${idx}`);
+          const posSelect = document.getElementById(`cfg-hist-pos-${idx}`);
           const prev = document.getElementById(`cfg-hist-prev-${idx}`);
           const clearBtn = document.getElementById(`btn-clear-hist-${idx}`);
           if (urlInput) urlInput.value = savedUrl.startsWith("data:") ? "" : savedUrl;
+          if (posSelect) posSelect.value = savedPos;
           if (savedUrl && prev) {
             prev.src = savedUrl;
             prev.style.display = "block";
@@ -1306,6 +1508,21 @@ function showToast(msg) {
             if (clearBtn) clearBtn.style.display = "none";
           }
         });
+
+        const avisoUrlInput = document.getElementById("cfg-aviso-url");
+        const avisoPrev = document.getElementById("cfg-aviso-prev");
+        const clearAvisoBtn = document.getElementById("btn-clear-aviso");
+        document.getElementById("cfg-aviso-title").value = avisoTitle;
+        document.getElementById("cfg-aviso-text").value = avisoText;
+        if (avisoUrlInput) avisoUrlInput.value = avisoImg.startsWith("data:") ? "" : avisoImg;
+        if (avisoImg) {
+          avisoPrev.src = avisoImg;
+          avisoPrev.style.display = "block";
+        } else {
+          avisoPrev.src = "";
+          avisoPrev.style.display = "none";
+        }
+        if (clearAvisoBtn) clearAvisoBtn.style.display = (avisoImg || avisoTitle || avisoText) ? "inline-block" : "none";
       }
     }
 
@@ -1453,7 +1670,7 @@ function showToast(msg) {
       hoverSlideTimers[cardId] = setInterval(() => {
         hoverSlideIndexes[cardId] = (hoverSlideIndexes[cardId] + 1) % totalPhotos;
         updateDestaquePhotoSlide(cardId, totalPhotos);
-      }, 950);
+      }, 1350);
     }
 
     function stopDestaqueHoverSlideshow(cardId) {
@@ -1465,31 +1682,74 @@ function showToast(msg) {
 
     function updateDestaquePhotoSlide(cardId, totalPhotos) {
       const idx = hoverSlideIndexes[cardId] || 0;
-      const imgs = document.querySelectorAll(`[data-destaque-card="${cardId}"] .destaque-slide-img`);
-      imgs.forEach((img, i) => {
-        img.style.opacity = i === idx ? "1" : "0";
-      });
+      const rail = document.querySelector(`[data-destaque-card="${cardId}"] .destaque-slides-rail`);
+      if (rail) {
+        rail.style.transform = `translateX(-${idx * 100}%)`;
+      }
       const badge = document.querySelector(`[data-destaque-card="${cardId}"] .destaque-photo-counter`);
       if (badge) badge.textContent = `${idx + 1}/${totalPhotos}`;
     }
 
+    function getCarouselVisiblePerView() {
+      if (window.innerWidth >= 1024) return 3;
+      if (window.innerWidth >= 640) return 2;
+      return 1;
+    }
+
+    function updateCarouselSlidePosition() {
+      const track = document.getElementById("carousel-track");
+      const dots = document.getElementById("carousel-dots");
+      if (!track || !mediaList.length) return;
+
+      const perView = Math.min(getCarouselVisiblePerView(), mediaList.length);
+      const maxIndex = Math.max(0, mediaList.length - perView);
+      if (carouselIndex > maxIndex) carouselIndex = 0;
+      if (carouselIndex < 0) carouselIndex = maxIndex;
+
+      const firstSlide = track.querySelector(".carousel-slide-item");
+      if (firstSlide) {
+        const gapPx = 24;
+        const stepPx = firstSlide.getBoundingClientRect().width + gapPx;
+        track.style.transform = `translateX(-${carouselIndex * stepPx}px)`;
+      }
+
+      if (dots) {
+        const totalSteps = maxIndex + 1;
+        dots.innerHTML = Array.from({ length: totalSteps }, (_, idx) => `
+          <button onclick="goToCarouselSlide(${idx})" class="h-2.5 ${idx === carouselIndex ? "w-6 bg-destaque" : "w-2.5 bg-slate-600/80"} rounded-full transition-all"></button>
+        `).join("");
+      }
+    }
+
+    function goToCarouselSlide(idx) {
+      carouselIndex = idx;
+      updateCarouselSlidePosition();
+      scheduleCarouselAutoRotate();
+    }
+
     function scheduleCarouselAutoRotate() {
       if (carouselAutoTimer) clearInterval(carouselAutoTimer);
-      // Se houver mais de 3 destaques, alterna automaticamente entre eles
       if (mediaList.length > 3) {
         carouselAutoTimer = setInterval(() => {
           if (currentPublicTab === "inicio" && Object.keys(hoverSlideTimers).length === 0) {
-            carouselIndex = (carouselIndex + 1) % mediaList.length;
-            renderCarousel();
+            const perView = Math.min(getCarouselVisiblePerView(), mediaList.length);
+            const maxIndex = Math.max(0, mediaList.length - perView);
+            carouselIndex = carouselIndex >= maxIndex ? 0 : carouselIndex + 1;
+            updateCarouselSlidePosition();
           }
-        }, 4500);
+        }, 4800);
       }
     }
 
     function moveCarousel(delta) {
       if (!mediaList.length) return;
-      carouselIndex = (carouselIndex + delta + mediaList.length) % mediaList.length;
-      renderCarousel();
+      const perView = Math.min(getCarouselVisiblePerView(), mediaList.length);
+      const maxIndex = Math.max(0, mediaList.length - perView);
+      if (maxIndex === 0) return;
+      carouselIndex = carouselIndex + delta;
+      if (carouselIndex > maxIndex) carouselIndex = 0;
+      if (carouselIndex < 0) carouselIndex = maxIndex;
+      updateCarouselSlidePosition();
       scheduleCarouselAutoRotate();
     }
 
@@ -1497,19 +1757,14 @@ function showToast(msg) {
       const track = document.getElementById("carousel-track");
       const dots = document.getElementById("carousel-dots");
       if (!mediaList.length) {
-        track.innerHTML = `<div class="sm:col-span-2 lg:col-span-3 py-12 text-center text-xs text-slate-400">Nenhum destaque publicado ainda.</div>`;
+        track.style.transform = "translateX(0px)";
+        track.innerHTML = `<div class="w-full py-12 text-center text-xs text-slate-400">Nenhum destaque publicado ainda.</div>`;
         dots.innerHTML = "";
         return;
       }
 
-      const visibleCount = mediaList.length > 3 ? 3 : mediaList.length;
-      const items = [];
-      for (let i = 0; i < visibleCount; i++) {
-        items.push(mediaList[(carouselIndex + i) % mediaList.length]);
-      }
-
-      track.innerHTML = items.map((item, idx) => {
-        const cardId = `card-${item.id || idx}-${idx}`;
+      track.innerHTML = mediaList.map((item, idx) => {
+        const cardId = `card-${item.id || idx}`;
         const urls = getItemMediaUrls(item);
         let mediaHtml = "";
         if (item.tipo === "video") {
@@ -1520,30 +1775,39 @@ function showToast(msg) {
         } else {
           const activeIdx = hoverSlideIndexes[cardId] || 0;
           const slidesHtml = urls.map((u, sIdx) => `
-            <img src="${u}" alt="${item.titulo} (${sIdx + 1})" style="opacity:${sIdx === activeIdx ? "1" : "0"};" class="destaque-slide-img ${sIdx === 0 ? "relative" : "absolute inset-0"} w-full h-56 object-cover" />
+            <img src="${u}" alt="${item.titulo} (${sIdx + 1})" />
           `).join("");
           const multiBadge = urls.length > 1
-            ? `<span class="destaque-photo-counter absolute bottom-2.5 right-2.5 z-10 px-2 py-0.5 rounded-md bg-slate-950/80 text-white text-[11px] font-medium border border-white/15">1/${urls.length}</span>`
+            ? `<span class="destaque-photo-counter absolute bottom-2.5 right-2.5 z-10 px-2 py-0.5 rounded-md bg-slate-950/80 text-white text-[11px] font-medium border border-white/15">${activeIdx + 1}/${urls.length}</span>`
             : "";
-          mediaHtml = `<div class="destaque-media-wrap relative">${slidesHtml}${multiBadge}</div>`;
+          mediaHtml = `
+            <div class="destaque-media-wrap">
+              <div class="destaque-slides-rail" style="transform: translateX(-${activeIdx * 100}%);">
+                ${slidesHtml}
+              </div>
+              ${multiBadge}
+            </div>`;
         }
 
         return `
-          <article data-destaque-card="${cardId}" onmouseenter="startDestaqueHoverSlideshow('${cardId}', ${urls.length})" onmouseleave="stopDestaqueHoverSlideshow('${cardId}')" class="destaque-card spotlight-card flex flex-col animate-view-in">
-            ${mediaHtml}
-            <div class="p-4 bg-slate-950/55 backdrop-blur-sm flex-1 relative z-10">
-              <h4 class="text-base font-bold text-white">${item.titulo}</h4>
-              ${item.descricao ? `<p class="text-xs sm:text-sm text-slate-300/90 mt-1.5 leading-relaxed">${item.descricao}</p>` : ""}
-            </div>
-          </article>`;
+          <div class="carousel-slide-item">
+            <article data-destaque-card="${cardId}" onmouseenter="startDestaqueHoverSlideshow('${cardId}', ${urls.length})" onmouseleave="stopDestaqueHoverSlideshow('${cardId}')" class="destaque-card spotlight-card flex flex-col h-full">
+              ${mediaHtml}
+              <div class="p-4 bg-slate-950/55 backdrop-blur-sm flex-1 relative z-10">
+                <h4 class="text-base font-bold text-white">${item.titulo}</h4>
+                ${item.descricao ? `<p class="text-xs sm:text-sm text-slate-300/90 mt-1.5 leading-relaxed">${item.descricao}</p>` : ""}
+              </div>
+            </article>
+          </div>`;
       }).join("");
 
-      dots.innerHTML = mediaList.map((_, idx) => `
-        <button onclick="carouselIndex=${idx};renderCarousel();scheduleCarouselAutoRotate();" class="h-2.5 ${idx === carouselIndex ? "w-6 bg-destaque" : "w-2.5 bg-slate-600/80"} rounded-full transition-all"></button>
-      `).join("");
-
+      requestAnimationFrame(() => updateCarouselSlidePosition());
       scheduleCarouselAutoRotate();
     }
+
+    window.addEventListener("resize", () => {
+      if (mediaList.length) updateCarouselSlidePosition();
+    }, { passive: true });
 
     // ADMIN: DESTAQUES & MÍDIA (ATÉ 20 FOTOS)
     function toggleMediaInputMode() {
@@ -2712,8 +2976,7 @@ function showToast(msg) {
       const file = e.target.files?.[0];
       if (!file) return;
       const { dataUrl } = await fileToCompressedDataUrl(file, 1000, 0.78);
-      if (idx === 1) uploadedHistoryPhoto1 = dataUrl;
-      else uploadedHistoryPhoto2 = dataUrl;
+      uploadedHistoryPhotos[idx] = dataUrl;
       const prev = document.getElementById(`cfg-hist-prev-${idx}`);
       const clearBtn = document.getElementById(`btn-clear-hist-${idx}`);
       if (prev) {
@@ -2721,13 +2984,12 @@ function showToast(msg) {
         prev.style.display = "block";
       }
       if (clearBtn) clearBtn.style.display = "inline-block";
-      showToast(`Foto ${idx} carregada. Clique em "Aplicar Fundo & Paleta no Portal" para salvar.`);
+      showToast(`Foto ${idx} carregada. Clique em "Aplicar Fundo, Paleta & Localização" para salvar.`);
     }
 
     async function clearHistoryPhoto(idx) {
       if (!isAuthenticated()) return;
-      if (idx === 1) uploadedHistoryPhoto1 = "";
-      else uploadedHistoryPhoto2 = "";
+      uploadedHistoryPhotos[idx] = "";
       const fileInp = document.getElementById(`cfg-hist-file-${idx}`);
       const urlInp = document.getElementById(`cfg-hist-url-${idx}`);
       const prev = document.getElementById(`cfg-hist-prev-${idx}`);
@@ -2745,14 +3007,65 @@ function showToast(msg) {
       showToast(`Foto ${idx} removida.`);
     }
 
+    async function handleAvisoPhotoUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const { dataUrl } = await fileToCompressedDataUrl(file, 1200, 0.8);
+      uploadedAvisoPhoto = dataUrl;
+      const prev = document.getElementById("cfg-aviso-prev");
+      if (prev) {
+        prev.src = dataUrl;
+        prev.style.display = "block";
+      }
+      showToast("Foto do aviso carregada. Clique em Publicar Aviso Principal.");
+    }
+
+    async function saveMainAviso(e) {
+      e.preventDefault();
+      if (!isAuthenticated()) return;
+      const typedUrl = document.getElementById("cfg-aviso-url").value.trim();
+      const finalImg = uploadedAvisoPhoto || typedUrl || (siteConfig.aviso_img && siteConfig.aviso_img.startsWith("data:") ? siteConfig.aviso_img : "");
+      const title = document.getElementById("cfg-aviso-title").value.trim();
+      const text = document.getElementById("cfg-aviso-text").value.trim();
+
+      const entries = [
+        ["aviso_img", finalImg],
+        ["aviso_title", title],
+        ["aviso_text", text]
+      ];
+      await sb.from("igreja_config").upsert(entries.map(([chave, valor]) => ({
+        chave, valor, alterado_por: currentMinistro.nome, atualizado_em: new Date().toISOString()
+      })));
+      uploadedAvisoPhoto = "";
+      document.getElementById("cfg-aviso-file").value = "";
+      await logMinistroAction(title || finalImg || text ? `Publicou aviso principal "${title || "Sem título"}"` : "Limpou aviso principal");
+      await refreshAllData(false);
+      showToast("Aviso principal atualizado.");
+    }
+
+    async function clearMainAviso() {
+      if (!isAuthenticated()) return;
+      uploadedAvisoPhoto = "";
+      document.getElementById("cfg-aviso-file").value = "";
+      document.getElementById("cfg-aviso-url").value = "";
+      document.getElementById("cfg-aviso-title").value = "";
+      document.getElementById("cfg-aviso-text").value = "";
+      const entries = [
+        ["aviso_img", ""],
+        ["aviso_title", ""],
+        ["aviso_text", ""]
+      ];
+      await sb.from("igreja_config").upsert(entries.map(([chave, valor]) => ({
+        chave, valor, alterado_por: currentMinistro.nome, atualizado_em: new Date().toISOString()
+      })));
+      await logMinistroAction("Removeu aviso principal");
+      await refreshAllData(false);
+      showToast("Aviso removido.");
+    }
+
     async function saveSiteLayout(e) {
       e.preventDefault();
       if (!isAuthenticated()) return;
-      const typedHist1 = document.getElementById("cfg-hist-url-1").value.trim();
-      const typedHist2 = document.getElementById("cfg-hist-url-2").value.trim();
-      const finalHist1 = uploadedHistoryPhoto1 || typedHist1 || (siteConfig.history_photo_1 && siteConfig.history_photo_1.startsWith("data:") ? siteConfig.history_photo_1 : "");
-      const finalHist2 = uploadedHistoryPhoto2 || typedHist2 || (siteConfig.history_photo_2 && siteConfig.history_photo_2.startsWith("data:") ? siteConfig.history_photo_2 : "");
-
       const entries = [
         ["church_name", document.getElementById("cfg-church-name").value.trim()],
         ["church_sub", document.getElementById("cfg-church-sub").value.trim()],
@@ -2760,10 +3073,18 @@ function showToast(msg) {
         ["church_address", document.getElementById("cfg-church-address").value.trim()],
         ["church_maps_url", document.getElementById("cfg-church-maps").value.trim()],
         ["color_primary", document.getElementById("cfg-color-primary").value],
-        ["color_accent", document.getElementById("cfg-color-accent").value],
-        ["history_photo_1", finalHist1],
-        ["history_photo_2", finalHist2]
+        ["color_accent", document.getElementById("cfg-color-accent").value]
       ];
+
+      [1, 2, 3].forEach(idx => {
+        const typedHist = document.getElementById(`cfg-hist-url-${idx}`).value.trim();
+        const savedPrev = siteConfig[`history_photo_${idx}`];
+        const finalHist = uploadedHistoryPhotos[idx] || typedHist || (savedPrev && savedPrev.startsWith("data:") ? savedPrev : "");
+        const posVal = document.getElementById(`cfg-hist-pos-${idx}`).value;
+        entries.push([`history_photo_${idx}`, finalHist]);
+        entries.push([`history_photo_${idx}_pos`, posVal]);
+      });
+
       if (uploadedBgDataUrl) {
         entries.push(["bg_url", uploadedBgDataUrl]);
       }
@@ -2772,11 +3093,9 @@ function showToast(msg) {
         chave, valor, alterado_por: currentMinistro.nome, atualizado_em: new Date().toISOString()
       })));
       uploadedBgDataUrl = "";
-      uploadedHistoryPhoto1 = "";
-      uploadedHistoryPhoto2 = "";
+      uploadedHistoryPhotos = { 1: "", 2: "", 3: "" };
       document.getElementById("cfg-bg-file").value = "";
-      document.getElementById("cfg-hist-file-1").value = "";
-      document.getElementById("cfg-hist-file-2").value = "";
+      [1, 2, 3].forEach(idx => { document.getElementById(`cfg-hist-file-${idx}`).value = ""; });
       await logMinistroAction("Atualizou fundo, paleta, fotos e textos do site");
       await refreshAllData(false);
       showToast("Layout, fotos e paleta salvos.");
