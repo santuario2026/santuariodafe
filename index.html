@@ -15,13 +15,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --cor-primaria: #090d16;
-      --cor-destaque: #38bdf8;
-      --cor-superficie: rgba(15, 23, 42, 0.88);
+      --cor-primaria: #10192d;
+      --cor-destaque: #f59e0b;
+      --cor-superficie: rgba(23, 35, 61, 0.78);
     }
     * {
       -webkit-tap-highlight-color: transparent;
-      border-radius: 0px !important;
     }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -29,26 +28,52 @@
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
-      color: #e2e8f0;
+      color: #f1f5f9;
     }
     .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
     .text-destaque { color: var(--cor-destaque); }
     .bg-destaque { background-color: var(--cor-destaque); }
     .border-destaque { border-color: var(--cor-destaque); }
     .overlay-backdrop {
-      background: linear-gradient(180deg, rgba(9, 13, 22, 0.82) 0%, rgba(9, 13, 22, 0.94) 45%, rgba(9, 13, 22, 0.98) 100%);
+      background: linear-gradient(180deg, rgba(16, 25, 45, 0.74) 0%, rgba(16, 25, 45, 0.88) 48%, rgba(12, 19, 36, 0.96) 100%);
     }
     .card-dark {
       background: var(--cor-superficie);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      backdrop-filter: blur(8px);
-    }
-    .card-dark {
+      border: 1px solid rgba(226, 232, 240, 0.14);
+      backdrop-filter: blur(10px);
+      border-radius: 14px;
       position: relative;
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
     }
     .card-dark:hover {
-      border-color: color-mix(in srgb, var(--cor-destaque) 55%, rgba(148, 163, 184, 0.34));
+      border-color: color-mix(in srgb, var(--cor-destaque) 55%, rgba(226, 232, 240, 0.28));
+    }
+    /* Destaques transparentes (sem caixa sólida de fundo) */
+    .destaque-transparent-stage {
+      background: transparent;
+    }
+    .destaque-card {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+    .destaque-card:hover {
+      transform: translateY(-6px) scale(1.015);
+      border-color: var(--cor-destaque);
+      box-shadow: 0 20px 42px -14px rgba(0, 0, 0, 0.72), 0 0 24px -8px color-mix(in srgb, var(--cor-destaque) 45%, transparent);
+    }
+    .destaque-media-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px 14px 0 0;
+    }
+    .destaque-media-wrap img {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+    .destaque-card:hover .destaque-media-wrap img {
+      transform: scale(1.06);
     }
     /* Efeito holofote seguindo o mouse */
     .spotlight-card {
@@ -64,48 +89,34 @@
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.3s ease;
-      background: radial-gradient(360px circle at var(--mx) var(--my), color-mix(in srgb, var(--cor-destaque) 18%, transparent), transparent 70%);
+      background: radial-gradient(360px circle at var(--mx) var(--my), color-mix(in srgb, var(--cor-destaque) 16%, transparent), transparent 70%);
       z-index: 1;
     }
     .spotlight-card:hover::before {
       opacity: 1;
     }
-    /* Cards de destaque com zoom suave na foto e elevação */
-    .destaque-card {
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
-    }
-    .destaque-card:hover {
-      transform: translateY(-6px) scale(1.015);
-      border-color: var(--cor-destaque);
-      box-shadow: 0 18px 38px -12px rgba(0, 0, 0, 0.75), 0 0 22px -6px color-mix(in srgb, var(--cor-destaque) 45%, transparent);
-    }
-    .destaque-media-wrap {
-      overflow: hidden;
-    }
-    .destaque-media-wrap img {
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .destaque-card:hover .destaque-media-wrap img {
-      transform: scale(1.07);
-    }
-    /* Fotos da seção Nossa História & Missão */
+    /* Fotos intercaladas na seção Nossa História & Missão */
     .history-photo-card {
       overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(15, 23, 42, 0.35);
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
     }
     .history-photo-card:hover {
       transform: translateY(-4px);
       border-color: var(--cor-destaque);
-      box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.65);
     }
     .history-photo-card img {
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .history-photo-card:hover img {
-      transform: scale(1.05);
+      transform: scale(1.04);
     }
     /* Botões dinâmicos */
     .btn-dynamic {
+      border-radius: 10px;
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, opacity 0.2s ease, border-color 0.2s ease;
     }
     .btn-dynamic:hover {
@@ -122,12 +133,12 @@
     }
     .ambient-orb {
       position: fixed;
-      width: 420px;
-      height: 420px;
-      border-radius: 9999px !important;
+      width: 440px;
+      height: 440px;
+      border-radius: 9999px;
       pointer-events: none;
-      filter: blur(110px);
-      opacity: 0.14;
+      filter: blur(115px);
+      opacity: 0.15;
       background: var(--cor-destaque);
       z-index: 0;
       animation: ambientFloat 12s ease-in-out infinite;
@@ -140,8 +151,29 @@
     .animate-view-in {
       animation: fadeSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    /* Mascote Jesus saindo suavemente do canto inferior direito */
+    @keyframes jesusPeek {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(-1.5deg); }
+    }
+    .jesus-widget {
+      position: fixed;
+      right: 12px;
+      bottom: 14px;
+      z-index: 35;
+      animation: jesusPeek 4.2s ease-in-out infinite;
+    }
+    .jesus-trigger {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .jesus-trigger:hover {
+      transform: translateY(-4px) scale(1.03);
+      border-color: var(--cor-destaque);
+      box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.75);
+    }
     /* Números de rifa e células do calendário */
     .rifa-num-cell, .cal-day-cell {
+      border-radius: 8px;
       transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
     .rifa-num-cell:hover, .cal-day-cell:hover {
@@ -149,8 +181,8 @@
       z-index: 2;
     }
     @media (prefers-reduced-motion: reduce) {
-      .ambient-orb, .animate-view-in { animation: none !important; }
-      .destaque-card, .history-photo-card, .btn-dynamic, .card-dark { transition: none !important; }
+      .ambient-orb, .animate-view-in, .jesus-widget { animation: none !important; }
+      .destaque-card, .history-photo-card, .btn-dynamic, .card-dark, .jesus-trigger { transition: none !important; }
     }
   </style>
 </head>
@@ -215,54 +247,55 @@
       <!-- 1. CULTOS & MÍDIA -->
       <section id="view-inicio" class="flex flex-col gap-12">
         <div class="py-10 sm:py-16 text-center border-b border-slate-800/80">
-          <p class="font-mono-tech text-xs text-destaque uppercase tracking-widest mb-3">
-            // portal institucional
+          <p class="text-xs font-semibold text-destaque uppercase tracking-[0.22em] mb-3">
+            Portal Institucional
           </p>
           <h1 id="hero-title" class="text-4xl sm:text-6xl font-extrabold tracking-tight uppercase text-white">
             SANTUÁRIO DA FÉ
           </h1>
-          <p id="hero-subtitle" class="text-sm sm:text-base text-slate-300 mt-4 max-w-xl mx-auto leading-relaxed">
+          <p id="hero-subtitle" class="text-sm sm:text-base text-slate-200/90 mt-4 max-w-xl mx-auto leading-relaxed">
             Gestão, comunhão e serviço em um só lugar.
           </p>
-          <div class="flex flex-wrap justify-center gap-3 mt-8">
-            <button onclick="switchPublicTab('escala')" class="btn-dynamic px-6 py-2.5 bg-destaque text-slate-950 text-xs font-bold uppercase tracking-wider">
-              Ver Escalas
-            </button>
-            <button onclick="switchPublicTab('rifas')" class="btn-dynamic px-6 py-2.5 border border-slate-600 hover:border-white text-white text-xs font-mono-tech uppercase tracking-wider">
-              Rifas Ativas
-            </button>
-          </div>
         </div>
 
-        <div class="max-w-4xl mx-auto w-full">
-          <p class="font-mono-tech text-xs text-destaque mb-1">// sobre nós</p>
-          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">Nossa História & Missão</h2>
-          <div id="church-history-text" class="text-sm sm:text-base text-slate-300 leading-relaxed space-y-3">
+        <div class="max-w-3xl mx-auto w-full">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-destaque mb-1">Sobre nós</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-5">Nossa História & Missão</h2>
+          <div id="church-history-story" class="text-sm sm:text-base text-slate-200/95 leading-relaxed space-y-6">
             <p>Somos uma comunidade dedicada à adoração, ao serviço ao próximo e ao fortalecimento das famílias através da Palavra.</p>
-            <p>Acompanhe aqui os registros dos nossos cultos, as escalas do ministério de dança, nossas ações solidárias e os contatos diretos da liderança.</p>
+            <p>Acompanhe aqui os registros dos nossos cultos, as escalas dos ministérios, nossas ações solidárias e os contatos diretos da liderança.</p>
           </div>
-          <div id="church-history-photos" style="display:none;" class="grid gap-4 mt-6"></div>
+          <div id="church-location-box" style="display:none;" class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-destaque">Nossa Localização</p>
+              <p id="church-address-label" class="text-sm sm:text-base text-slate-100 mt-1"></p>
+            </div>
+            <a id="church-maps-link" href="#" target="_blank" rel="noopener noreferrer" style="display:none;" class="btn-dynamic px-5 py-2.5 bg-destaque text-slate-950 text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 shrink-0">
+              <span>Abrir no Google Maps</span>
+              <span>↗</span>
+            </a>
+          </div>
         </div>
 
-        <div class="max-w-5xl mx-auto w-full">
-          <div class="flex items-center justify-between mb-4">
+        <div class="max-w-6xl mx-auto w-full py-4">
+          <div class="flex items-center justify-between mb-5">
             <div>
-              <p class="font-mono-tech text-xs text-destaque">// registros & acontecimentos</p>
-              <h3 class="text-lg sm:text-xl font-bold text-white">Destaques & Cultos</h3>
+              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-destaque">Registros & Acontecimentos</p>
+              <h3 class="text-xl sm:text-2xl font-bold text-white">Destaques & Cultos</h3>
             </div>
             <div class="flex items-center gap-2">
-              <button onclick="moveCarousel(-1)" class="w-9 h-9 border border-slate-700 hover:border-white bg-slate-900/90 text-white font-mono-tech text-sm flex items-center justify-center transition">
+              <button onclick="moveCarousel(-1)" class="btn-dynamic w-9 h-9 border border-white/15 hover:border-white bg-slate-900/60 text-white text-base flex items-center justify-center">
                 ‹
               </button>
-              <button onclick="moveCarousel(1)" class="w-9 h-9 border border-slate-700 hover:border-white bg-slate-900/90 text-white font-mono-tech text-sm flex items-center justify-center transition">
+              <button onclick="moveCarousel(1)" class="btn-dynamic w-9 h-9 border border-white/15 hover:border-white bg-slate-900/60 text-white text-base flex items-center justify-center">
                 ›
               </button>
             </div>
           </div>
 
-          <div class="card-dark p-4 sm:p-6 relative">
-            <div id="carousel-track" class="grid sm:grid-cols-2 gap-5"></div>
-            <div id="carousel-dots" class="flex justify-center gap-2 mt-5"></div>
+          <div class="destaque-transparent-stage relative">
+            <div id="carousel-track" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            <div id="carousel-dots" class="flex justify-center gap-2 mt-6"></div>
           </div>
         </div>
       </section>
@@ -430,13 +463,13 @@
                   <option value="foto">Fotografia (Armazenamento ou URL)</option>
                   <option value="video">Vídeo (YouTube ou MP4)</option>
                 </select>
-                <label id="media-file-wrap" class="flex-1 min-h-[140px] border border-dashed border-slate-600 hover:border-sky-400 bg-slate-950/60 p-4 flex flex-col items-center justify-center text-center cursor-pointer transition">
-                  <span class="text-xs font-medium text-slate-300">Clique para selecionar foto do armazenamento</span>
-                  <span class="text-[11px] font-mono-tech text-slate-500 mt-1">JPG, PNG, WEBP</span>
-                  <input id="media-file" type="file" accept="image/*" onchange="previewMediaFile(event)" class="hidden" />
-                  <img id="media-file-preview" src="" alt="" style="display:none;" class="mt-3 max-h-28 object-cover border border-slate-700" />
+                <label id="media-file-wrap" class="flex-1 min-h-[140px] border border-dashed border-slate-600 hover:border-amber-400 bg-slate-950/60 p-4 flex flex-col items-center justify-center text-center cursor-pointer transition rounded-xl">
+                  <span class="text-xs font-medium text-slate-200">Clique para selecionar até 20 fotos do armazenamento</span>
+                  <span class="text-[11px] text-slate-400 mt-1">Ao passar o mouse no destaque, as fotos alternam automaticamente</span>
+                  <input id="media-file" type="file" accept="image/*" multiple onchange="previewMediaFile(event)" class="hidden" />
+                  <div id="media-files-preview" class="mt-3 flex flex-wrap justify-center gap-1.5"></div>
                 </label>
-                <input id="media-url" type="text" placeholder="Ou cole o link da foto / vídeo..." class="px-3.5 py-2.5 bg-slate-950 border border-slate-700 text-xs text-white" />
+                <input id="media-url" type="text" placeholder="Ou cole link(s) de foto/vídeo (separe vários por vírgula, até 20)..." class="px-3.5 py-2.5 bg-slate-950 border border-slate-700 text-xs text-white rounded-lg" />
               </div>
 
               <div class="flex flex-col justify-between gap-3">
@@ -619,8 +652,17 @@
                 <img id="cfg-hist-prev-2" src="" alt="Prévia Foto 2" style="display:none;" class="h-28 w-full object-cover border border-slate-700 mt-1" />
               </div>
 
-              <button type="submit" class="sm:col-span-2 py-3 bg-destaque text-slate-950 text-xs font-bold uppercase tracking-wider">
-                Aplicar Fundo & Paleta no Portal
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Endereço da Igreja (exibido na Missão)</label>
+                <input id="cfg-church-address" type="text" placeholder="Ex: Rua das Flores, 123 - Bairro, Cidade - SP" class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 text-xs text-white rounded-lg" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Link do Google Maps</label>
+                <input id="cfg-church-maps" type="text" placeholder="Ex: https://maps.google.com/?q=..." class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 text-xs text-white rounded-lg" />
+              </div>
+
+              <button type="submit" class="btn-dynamic sm:col-span-2 py-3 bg-destaque text-slate-950 text-xs font-bold uppercase tracking-wider">
+                Aplicar Fundo, Paleta & Localização
               </button>
             </form>
           </div>
@@ -894,8 +936,41 @@
       </div>
     </div>
 
-    <footer class="border-t border-slate-800/80 py-5 px-4 sm:px-8 text-center text-xs font-mono-tech text-slate-500">
-      <span id="footer-church-name">Santuário da Fé</span> — Todos os direitos reservados
+    <!-- MASCOTE / ILUSTRAÇÃO DE JESUS NO CANTO COM "FALE CONOSCO" -->
+    <div id="jesus-contact-widget" class="jesus-widget flex items-end gap-2">
+      <button type="button" onclick="dismissJesusWidget()" title="Minimizar" aria-label="Minimizar Fale Conosco" class="mb-2 w-6 h-6 rounded-full bg-slate-900/90 border border-white/15 text-slate-300 hover:text-white text-xs flex items-center justify-center shadow">
+        ×
+      </button>
+      <button type="button" onclick="switchPublicTab('facaparte')" class="jesus-trigger flex items-center gap-2.5 bg-slate-900/92 backdrop-blur-md border border-white/15 px-3.5 py-2.5 rounded-2xl text-left shadow-xl">
+        <div class="flex flex-col">
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-destaque">Precisa de ajuda?</span>
+          <span class="text-xs sm:text-sm font-bold text-white leading-tight">Fale Conosco</span>
+        </div>
+        <svg class="w-11 h-12 shrink-0" viewBox="0 0 64 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Cabelo longo suave -->
+          <path d="M18 22C18 11 25 6 32 6C39 6 46 11 46 22C47 32 45 40 42 44H22C19 40 17 32 18 22Z" fill="#5c3a21"/>
+          <!-- Rosto acolhedor -->
+          <path d="M22 21C22 14 26 11 32 11C38 11 42 14 42 21C42 28 38 33 32 33C26 33 22 28 22 21Z" fill="#f3c69f"/>
+          <!-- Barba suave -->
+          <path d="M23 24C24 31 28 35 32 35C36 35 40 31 41 24C39 27 36 28 32 28C28 28 25 27 23 24Z" fill="#6b4428"/>
+          <!-- Olhos e sorriso -->
+          <circle cx="28.5" cy="20.5" r="1.4" fill="#1e293b"/>
+          <circle cx="35.5" cy="20.5" r="1.4" fill="#1e293b"/>
+          <path d="M29.5 25.5C30.8 27 33.2 27 34.5 25.5" stroke="#9a5b3c" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Túnica clara e manto -->
+          <path d="M16 70C17 48 23 38 32 38C41 38 47 48 48 70H16Z" fill="#f8fafc"/>
+          <path d="M16 70C16 52 20 42 26 39L24 70H16Z" fill="#38bdf8" fill-opacity="0.85"/>
+          <path d="M48 70C48 52 44 42 38 39L40 70H48Z" fill="#0284c7" fill-opacity="0.85"/>
+        </svg>
+      </button>
+    </div>
+
+    <footer class="border-t border-white/10 py-6 px-4 sm:px-8 text-center text-xs text-slate-400">
+      <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span id="footer-church-name" class="font-semibold text-slate-200">Santuário da Fé</span>
+        <span id="footer-church-address" class="text-slate-400"></span>
+        <span>Todos os direitos reservados</span>
+      </div>
     </footer>
   </div>
 
@@ -927,11 +1002,14 @@
     let ministrosList = [];
     let auditLogs = [];
 
-    let uploadedMediaDataUrl = "";
+    let uploadedMediaDataUrls = [];
     let uploadedBgDataUrl = "";
     let uploadedPrizeDataUrl = "";
     let uploadedHistoryPhoto1 = "";
     let uploadedHistoryPhoto2 = "";
+    let carouselAutoTimer = null;
+    let hoverSlideTimers = {};
+    let hoverSlideIndexes = {};
 
     function showEl(id, visible, displayType = "block") {
       const el = document.getElementById(id);
@@ -1142,29 +1220,59 @@ function showToast(msg) {
       document.getElementById("hero-subtitle").textContent = sub;
       document.getElementById("footer-church-name").textContent = name;
 
-      document.getElementById("church-history-text").innerHTML = history
-        .split("\n")
-        .filter(Boolean)
-        .map(p => `<p>${p}</p>`)
-        .join("");
-
+      const paragraphs = history.split("\n").map(p => p.trim()).filter(Boolean);
       const histPhotos = [siteConfig.history_photo_1, siteConfig.history_photo_2]
         .map(u => (u || "").trim())
         .filter(Boolean);
-      const histPhotosWrap = document.getElementById("church-history-photos");
-      if (histPhotos.length) {
-        histPhotosWrap.className = histPhotos.length === 1
-          ? "grid grid-cols-1 gap-4 mt-6"
-          : "grid sm:grid-cols-2 gap-4 mt-6";
-        histPhotosWrap.innerHTML = histPhotos.map((src, i) => `
-          <div class="history-photo-card spotlight-card card-dark p-2">
-            <img src="${src}" alt="Nossa História ${i + 1}" class="w-full ${histPhotos.length === 1 ? "h-72 sm:h-96" : "h-60 sm:h-72"} object-cover border border-slate-800" />
-          </div>
-        `).join("");
-        histPhotosWrap.style.display = "grid";
+
+      const renderPhotoCard = (src, i) => `
+        <figure class="history-photo-card spotlight-card p-2">
+          <img src="${src}" alt="Nossa História ${i + 1}" class="w-full h-72 sm:h-80 object-cover rounded-xl" />
+        </figure>`;
+
+      let storyHtml = "";
+      if (!histPhotos.length) {
+        storyHtml = paragraphs.map(p => `<p>${p}</p>`).join("");
+      } else if (histPhotos.length === 1) {
+        const mid = Math.max(1, Math.ceil(paragraphs.length / 2));
+        storyHtml = [
+          ...paragraphs.slice(0, mid).map(p => `<p>${p}</p>`),
+          renderPhotoCard(histPhotos[0], 0),
+          ...paragraphs.slice(mid).map(p => `<p>${p}</p>`)
+        ].join("");
       } else {
-        histPhotosWrap.innerHTML = "";
-        histPhotosWrap.style.display = "none";
+        // Intercala Foto 1 no meio do texto e Foto 2 mais abaixo para alongar a leitura com ritmo
+        const firstCut = Math.max(1, Math.ceil(paragraphs.length / 3));
+        const secondCut = Math.max(firstCut + 1, Math.ceil((paragraphs.length * 2) / 3));
+        storyHtml = [
+          ...paragraphs.slice(0, firstCut).map(p => `<p>${p}</p>`),
+          renderPhotoCard(histPhotos[0], 0),
+          ...paragraphs.slice(firstCut, secondCut).map(p => `<p>${p}</p>`),
+          renderPhotoCard(histPhotos[1], 1),
+          ...paragraphs.slice(secondCut).map(p => `<p>${p}</p>`)
+        ].join("");
+      }
+      document.getElementById("church-history-story").innerHTML = storyHtml;
+
+      const addr = (siteConfig.church_address || "").trim();
+      const mapsUrl = (siteConfig.church_maps_url || "").trim();
+      const locBox = document.getElementById("church-location-box");
+      const addrEl = document.getElementById("church-address-label");
+      const mapsLinkEl = document.getElementById("church-maps-link");
+      const footerAddrEl = document.getElementById("footer-church-address");
+
+      if (footerAddrEl) footerAddrEl.textContent = addr;
+      if (addr || mapsUrl) {
+        addrEl.textContent = addr || "Ver localização no mapa";
+        if (mapsUrl) {
+          mapsLinkEl.href = mapsUrl.startsWith("http") ? mapsUrl : `https://${mapsUrl}`;
+          mapsLinkEl.style.display = "inline-flex";
+        } else {
+          mapsLinkEl.style.display = "none";
+        }
+        locBox.style.display = "flex";
+      } else {
+        locBox.style.display = "none";
       }
 
       document.body.style.backgroundImage = siteConfig.bg_url ? `url("${siteConfig.bg_url}")` : "";
@@ -1175,6 +1283,8 @@ function showToast(msg) {
         document.getElementById("cfg-church-name").value = name;
         document.getElementById("cfg-church-sub").value = sub;
         document.getElementById("cfg-church-history").value = history;
+        document.getElementById("cfg-church-address").value = addr;
+        document.getElementById("cfg-church-maps").value = mapsUrl;
         document.getElementById("cfg-facaparte-note").value = siteConfig.facaparte_note || "";
         document.getElementById("cfg-instagram-url").value = siteConfig.instagram_url || "";
         if (siteConfig.color_primary) document.getElementById("cfg-color-primary").value = siteConfig.color_primary;
@@ -1317,66 +1427,144 @@ function showToast(msg) {
       return match ? `https://www.youtube.com/embed/${match[1]}` : null;
     }
 
+    function getItemMediaUrls(item) {
+      if (!item || !item.url) return [];
+      if (item.tipo === "video") return [item.url.trim()].filter(Boolean);
+      const raw = item.url.trim();
+      if (raw.startsWith("[")) {
+        try {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) return arr.map(u => String(u).trim()).filter(Boolean).slice(0, 20);
+        } catch (_) {}
+      }
+      if (raw.includes("|||")) {
+        return raw.split("|||").map(u => u.trim()).filter(Boolean).slice(0, 20);
+      }
+      if (!raw.startsWith("data:") && raw.includes(",")) {
+        return raw.split(",").map(u => u.trim()).filter(Boolean).slice(0, 20);
+      }
+      return [raw];
+    }
+
+    function startDestaqueHoverSlideshow(cardId, totalPhotos) {
+      if (totalPhotos <= 1) return;
+      stopDestaqueHoverSlideshow(cardId);
+      if (typeof hoverSlideIndexes[cardId] !== "number") hoverSlideIndexes[cardId] = 0;
+      hoverSlideTimers[cardId] = setInterval(() => {
+        hoverSlideIndexes[cardId] = (hoverSlideIndexes[cardId] + 1) % totalPhotos;
+        updateDestaquePhotoSlide(cardId, totalPhotos);
+      }, 950);
+    }
+
+    function stopDestaqueHoverSlideshow(cardId) {
+      if (hoverSlideTimers[cardId]) {
+        clearInterval(hoverSlideTimers[cardId]);
+        delete hoverSlideTimers[cardId];
+      }
+    }
+
+    function updateDestaquePhotoSlide(cardId, totalPhotos) {
+      const idx = hoverSlideIndexes[cardId] || 0;
+      const imgs = document.querySelectorAll(`[data-destaque-card="${cardId}"] .destaque-slide-img`);
+      imgs.forEach((img, i) => {
+        img.style.opacity = i === idx ? "1" : "0";
+      });
+      const badge = document.querySelector(`[data-destaque-card="${cardId}"] .destaque-photo-counter`);
+      if (badge) badge.textContent = `${idx + 1}/${totalPhotos}`;
+    }
+
+    function scheduleCarouselAutoRotate() {
+      if (carouselAutoTimer) clearInterval(carouselAutoTimer);
+      // Se houver mais de 3 destaques, alterna automaticamente entre eles
+      if (mediaList.length > 3) {
+        carouselAutoTimer = setInterval(() => {
+          if (currentPublicTab === "inicio" && Object.keys(hoverSlideTimers).length === 0) {
+            carouselIndex = (carouselIndex + 1) % mediaList.length;
+            renderCarousel();
+          }
+        }, 4500);
+      }
+    }
+
     function moveCarousel(delta) {
       if (!mediaList.length) return;
       carouselIndex = (carouselIndex + delta + mediaList.length) % mediaList.length;
       renderCarousel();
+      scheduleCarouselAutoRotate();
     }
 
     function renderCarousel() {
       const track = document.getElementById("carousel-track");
       const dots = document.getElementById("carousel-dots");
       if (!mediaList.length) {
-        track.innerHTML = `<div class="sm:col-span-2 py-12 text-center text-xs font-mono-tech text-slate-400">// nenhum destaque publicado ainda</div>`;
+        track.innerHTML = `<div class="sm:col-span-2 lg:col-span-3 py-12 text-center text-xs text-slate-400">Nenhum destaque publicado ainda.</div>`;
         dots.innerHTML = "";
         return;
       }
 
-      const visibleCount = Math.min(2, mediaList.length);
+      const visibleCount = mediaList.length > 3 ? 3 : mediaList.length;
       const items = [];
       for (let i = 0; i < visibleCount; i++) {
         items.push(mediaList[(carouselIndex + i) % mediaList.length]);
       }
 
-      track.innerHTML = items.map(item => {
+      track.innerHTML = items.map((item, idx) => {
+        const cardId = `card-${item.id || idx}-${idx}`;
+        const urls = getItemMediaUrls(item);
         let mediaHtml = "";
         if (item.tipo === "video") {
-          const yt = toYoutubeEmbed(item.url);
+          const yt = toYoutubeEmbed(urls[0] || item.url);
           mediaHtml = yt
             ? `<iframe class="w-full h-56" src="${yt}" allowfullscreen></iframe>`
-            : `<video class="w-full h-56 bg-black" controls src="${item.url}"></video>`;
+            : `<video class="w-full h-56 bg-black" controls src="${urls[0] || item.url}"></video>`;
         } else {
-          mediaHtml = `<div class="destaque-media-wrap border-b border-slate-800"><img src="${item.url}" alt="${item.titulo}" class="w-full h-56 object-cover" /></div>`;
+          const activeIdx = hoverSlideIndexes[cardId] || 0;
+          const slidesHtml = urls.map((u, sIdx) => `
+            <img src="${u}" alt="${item.titulo} (${sIdx + 1})" style="opacity:${sIdx === activeIdx ? "1" : "0"};" class="destaque-slide-img ${sIdx === 0 ? "relative" : "absolute inset-0"} w-full h-56 object-cover" />
+          `).join("");
+          const multiBadge = urls.length > 1
+            ? `<span class="destaque-photo-counter absolute bottom-2.5 right-2.5 z-10 px-2 py-0.5 rounded-md bg-slate-950/80 text-white text-[11px] font-medium border border-white/15">1/${urls.length}</span>`
+            : "";
+          mediaHtml = `<div class="destaque-media-wrap relative">${slidesHtml}${multiBadge}</div>`;
         }
+
         return `
-          <article class="destaque-card spotlight-card bg-slate-950/85 border border-slate-800 flex flex-col animate-view-in">
+          <article data-destaque-card="${cardId}" onmouseenter="startDestaqueHoverSlideshow('${cardId}', ${urls.length})" onmouseleave="stopDestaqueHoverSlideshow('${cardId}')" class="destaque-card spotlight-card flex flex-col animate-view-in">
             ${mediaHtml}
-            <div class="p-4 relative z-10">
+            <div class="p-4 bg-slate-950/55 backdrop-blur-sm flex-1 relative z-10">
               <h4 class="text-base font-bold text-white">${item.titulo}</h4>
-              ${item.descricao ? `<p class="text-xs text-slate-400 mt-1 leading-relaxed">${item.descricao}</p>` : ""}
+              ${item.descricao ? `<p class="text-xs sm:text-sm text-slate-300/90 mt-1.5 leading-relaxed">${item.descricao}</p>` : ""}
             </div>
           </article>`;
       }).join("");
 
       dots.innerHTML = mediaList.map((_, idx) => `
-        <button onclick="carouselIndex=${idx};renderCarousel()" class="w-2.5 h-2.5 ${idx === carouselIndex ? "bg-destaque" : "bg-slate-700"}"></button>
+        <button onclick="carouselIndex=${idx};renderCarousel();scheduleCarouselAutoRotate();" class="h-2.5 ${idx === carouselIndex ? "w-6 bg-destaque" : "w-2.5 bg-slate-600/80"} rounded-full transition-all"></button>
       `).join("");
+
+      scheduleCarouselAutoRotate();
     }
 
-    // ADMIN: DESTAQUES & MÍDIA
+    // ADMIN: DESTAQUES & MÍDIA (ATÉ 20 FOTOS)
     function toggleMediaInputMode() {
       const tipo = document.getElementById("media-type").value;
       showEl("media-file-wrap", tipo === "foto", "flex");
     }
 
     async function previewMediaFile(e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const { dataUrl } = await fileToCompressedDataUrl(file, 960, 0.76);
-      uploadedMediaDataUrl = dataUrl;
-      const prev = document.getElementById("media-file-preview");
-      prev.src = dataUrl;
-      prev.style.display = "block";
+      const files = Array.from(e.target.files || []).slice(0, 20);
+      if (!files.length) return;
+      const compressed = [];
+      for (const f of files) {
+        const { dataUrl } = await fileToCompressedDataUrl(f, 960, 0.75);
+        compressed.push(dataUrl);
+      }
+      uploadedMediaDataUrls = compressed;
+      const prevWrap = document.getElementById("media-files-preview");
+      prevWrap.innerHTML = compressed.slice(0, 8).map(src => `
+        <img src="${src}" alt="Prévia" class="w-12 h-12 object-cover rounded border border-slate-700" />
+      `).join("") + (compressed.length > 8 ? `<span class="text-[11px] text-amber-300 self-center font-semibold">+${compressed.length - 8}</span>` : "");
+      showToast(`${compressed.length} foto(s) pronta(s) para o destaque (máx. 20).`);
     }
 
     async function publishMedia(e) {
@@ -1385,20 +1573,31 @@ function showToast(msg) {
       const tipo = document.getElementById("media-type").value;
       const titulo = document.getElementById("media-title").value.trim();
       const typedUrl = document.getElementById("media-url").value.trim();
-      const url = (tipo === "foto" && uploadedMediaDataUrl) ? uploadedMediaDataUrl : typedUrl;
-      const descricao = document.getElementById("media-desc").value.trim();
 
-      if (!url) return showToast("Selecione uma foto ou informe um link.");
+      let url = "";
+      if (tipo === "foto") {
+        if (uploadedMediaDataUrls.length) {
+          url = JSON.stringify(uploadedMediaDataUrls.slice(0, 20));
+        } else if (typedUrl) {
+          const listUrls = typedUrl.split(",").map(s => s.trim()).filter(Boolean).slice(0, 20);
+          url = listUrls.length > 1 ? JSON.stringify(listUrls) : listUrls[0];
+        }
+      } else {
+        url = typedUrl;
+      }
+
+      const descricao = document.getElementById("media-desc").value.trim();
+      if (!url) return showToast("Selecione uma ou mais fotos ou informe um link.");
 
       const { error } = await sb.from("igreja_midias").insert([{
         tipo, titulo, url, descricao, publicado_por: currentMinistro.nome
       }]);
-      if (error) return showToast("Erro: " + error.message);
+      if (error) return showToast("Erro ao publicar (se enviou muitas fotos, use links do Storage ou reduza a quantidade): " + error.message);
 
       await logMinistroAction(`Publicou destaque "${titulo}"`);
-      uploadedMediaDataUrl = "";
+      uploadedMediaDataUrls = [];
       document.getElementById("media-file").value = "";
-      showEl("media-file-preview", false);
+      document.getElementById("media-files-preview").innerHTML = "";
       document.getElementById("media-title").value = "";
       document.getElementById("media-url").value = "";
       document.getElementById("media-desc").value = "";
@@ -1412,7 +1611,13 @@ function showToast(msg) {
         ? mediaList.map(m => `
             <div class="py-3 flex items-center justify-between gap-4">
               <div class="flex items-center gap-3 min-w-0">
-                ${m.tipo === "foto" ? `<img src="${m.url}" class="w-16 h-12 object-cover border border-slate-700 shrink-0" />` : `<div class="w-16 h-12 bg-slate-900 border border-slate-700 flex items-center justify-center font-mono-tech text-[10px] shrink-0">VÍDEO</div>`}
+                ${(() => {
+                  const urls = getItemMediaUrls(m);
+                  if (m.tipo === "foto" && urls[0]) {
+                    return `<div class="relative shrink-0"><img src="${urls[0]}" class="w-16 h-12 object-cover rounded border border-slate-700" />${urls.length > 1 ? `<span class="absolute bottom-0 right-0 bg-slate-950/90 text-amber-300 text-[9px] px-1 font-bold">${urls.length} fotos</span>` : ""}</div>`;
+                  }
+                  return `<div class="w-16 h-12 bg-slate-900 border border-slate-700 rounded flex items-center justify-center font-mono-tech text-[10px] shrink-0">VÍDEO</div>`;
+                })()}
                 <div class="truncate">
                   <p class="text-xs font-bold text-white truncate">${m.titulo}</p>
                   <p class="text-[11px] text-slate-400 truncate">${m.descricao || "Sem descrição"}</p>
@@ -2552,6 +2757,8 @@ function showToast(msg) {
         ["church_name", document.getElementById("cfg-church-name").value.trim()],
         ["church_sub", document.getElementById("cfg-church-sub").value.trim()],
         ["church_history", document.getElementById("cfg-church-history").value.trim()],
+        ["church_address", document.getElementById("cfg-church-address").value.trim()],
+        ["church_maps_url", document.getElementById("cfg-church-maps").value.trim()],
         ["color_primary", document.getElementById("cfg-color-primary").value],
         ["color_accent", document.getElementById("cfg-color-accent").value],
         ["history_photo_1", finalHist1],
@@ -2573,6 +2780,11 @@ function showToast(msg) {
       await logMinistroAction("Atualizou fundo, paleta, fotos e textos do site");
       await refreshAllData(false);
       showToast("Layout, fotos e paleta salvos.");
+    }
+
+    function dismissJesusWidget() {
+      const w = document.getElementById("jesus-contact-widget");
+      if (w) w.style.display = "none";
     }
 
     function initDynamicMouseEffects() {
