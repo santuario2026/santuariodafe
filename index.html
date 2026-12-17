@@ -189,9 +189,54 @@
       z-index: 80;
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
     }
-    .escala-dropdown-panel button {
-      display: block;
-      width: 100%;
+    .escala-dropdown-panel .escala-opt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-bottom: 1px solid rgba(30, 41, 59, 0.9);
+      transition: background 0.15s ease;
+    }
+    .escala-dropdown-panel .escala-opt-row:last-child {
+      border-bottom: none;
+    }
+    .escala-dropdown-panel .escala-opt-row:hover {
+      background: rgba(56, 189, 248, 0.18);
+    }
+    .escala-dropdown-panel .escala-opt-select {
+      flex: 1 1 auto;
+      width: auto;
+      text-align: left;
+      font-size: 12px;
+      color: #f1f5f9;
+      text-transform: capitalize;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      background: transparent;
+      border: none;
+      padding: 2px 0;
+      cursor: pointer;
+    }
+    .escala-dropdown-panel .escala-opt-del {
+      flex: 0 0 auto;
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      background: rgba(127, 29, 29, 0.55);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      font-size: 11px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .escala-dropdown-panel .escala-opt-del:hover {
+      background: #dc2626;
+      color: #ffffff;
     }
     @media (prefers-reduced-motion: reduce) {
       .ambient-orb, .animate-view-in, .jesus-widget { animation: none !important; }
@@ -2058,9 +2103,9 @@
       box.innerHTML = suggestions.length
         ? suggestions.map(n => {
             const esc = n.replace(/'/g, "\\'");
-            return `<div class="flex items-center justify-between px-3.5 py-2 text-xs text-slate-100 hover:bg-sky-500/25 border-b border-slate-800 last:border-b-0 transition">
-              <button type="button" onclick="quickAddEscalaName('${esc}'); document.getElementById('escala-quick-names').style.display='none';" class="flex-1 text-left capitalize truncate pr-2">+ ${n}</button>
-              <button type="button" onclick="removeSavedNameFromEscala('${esc}', '', event)" title="Remover nome da lista" class="px-1.5 py-0.5 rounded bg-red-950/70 hover:bg-red-700 text-red-300 hover:text-white font-mono-tech text-[10px] shrink-0 transition">✕</button>
+            return `<div class="escala-opt-row">
+              <button type="button" onclick="quickAddEscalaName('${esc}'); document.getElementById('escala-quick-names').style.display='none';" class="escala-opt-select">+ ${n}</button>
+              <button type="button" onclick="removeSavedNameFromEscala('${esc}', '', event)" title="Remover nome da lista" class="escala-opt-del">✕</button>
             </div>`;
           }).join("")
         : `<div class="px-3.5 py-3 text-[11px] text-slate-400 text-center">Nenhum nome salvo disponível.</div>`;
@@ -2121,9 +2166,9 @@
         box.innerHTML = suggestions.length
           ? suggestions.map(n => {
               const esc = n.replace(/'/g, "\\'");
-              return `<div class="flex items-center justify-between px-3.5 py-2 text-xs text-slate-100 hover:bg-sky-500/25 border-b border-slate-800 last:border-b-0 transition">
-                <button type="button" onclick="quickAssignDiac('${r.key}','${esc}'); document.getElementById('diac-quick-${r.key}').style.display='none';" class="flex-1 text-left capitalize truncate pr-2">+ ${n}</button>
-                <button type="button" onclick="removeSavedNameFromEscala('${esc}', '${r.key}', event)" title="Remover nome da lista" class="px-1.5 py-0.5 rounded bg-red-950/70 hover:bg-red-700 text-red-300 hover:text-white font-mono-tech text-[10px] shrink-0 transition">✕</button>
+              return `<div class="escala-opt-row">
+                <button type="button" onclick="quickAssignDiac('${r.key}','${esc}'); document.getElementById('diac-quick-${r.key}').style.display='none';" class="escala-opt-select">+ ${n}</button>
+                <button type="button" onclick="removeSavedNameFromEscala('${esc}', '${r.key}', event)" title="Remover nome da lista" class="escala-opt-del">✕</button>
               </div>`;
             }).join("")
           : `<div class="px-3.5 py-3 text-[11px] text-slate-400 text-center">Nenhum nome salvo disponível.</div>`;
