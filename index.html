@@ -189,6 +189,10 @@
       z-index: 80;
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
     }
+    .escala-dropdown-panel button {
+      display: block;
+      width: 100%;
+    }
     @media (prefers-reduced-motion: reduce) {
       .ambient-orb, .animate-view-in, .jesus-widget { animation: none !important; }
       .destaque-card, .history-photo-card, .btn-dynamic, .card-dark { transition: none !important; }
@@ -1957,7 +1961,8 @@
       const chipsHtml = (val) => {
         const arr = Array.isArray(val) ? val.filter(Boolean) : parseEscalaMinistros(val);
         if (!arr.length) return `<span class="text-slate-400">—</span>`;
-        return `<div class="flex flex-wrap gap-1.5">${arr.map(n => `<span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 font-semibold capitalize">${n}</span>`).join("")}</div>`;
+        const formatted = formatarNomesComE(arr);
+        return `<span class="inline-block font-semibold text-indigo-900 capitalize">${formatted}</span>`;
       };
       if (min === "diaconato") {
         thead.innerHTML = `<tr class="bg-sky-50 border-b-2 border-sky-200 text-xs font-extrabold uppercase tracking-wider text-sky-900"><th class="py-3.5 px-4">Data</th><th class="py-3.5 px-4">Organização</th><th class="py-3.5 px-4">Recepção</th><th class="py-3.5 px-4">Apoio Frente</th><th class="py-3.5 px-4">Mesa</th><th class="py-3.5 px-4">Observação</th></tr>`;
@@ -2032,7 +2037,7 @@
       const box = document.getElementById("escala-quick-names");
       if (!box) return;
       box.innerHTML = suggestions.length
-        ? suggestions.map(n => `<button type="button" onclick="quickAddEscalaName('${n.replace(/'/g, "\\'")}'); document.getElementById('escala-quick-names').style.display='none';" class="w-full text-left px-3.5 py-2 text-xs text-slate-100 hover:bg-sky-500/25 border-b border-slate-800 last:border-b-0 capitalize transition">+ ${n}</button>`).join("")
+        ? suggestions.map(n => `<button type="button" onclick="quickAddEscalaName('${n.replace(/'/g, "\\'")}'); document.getElementById('escala-quick-names').style.display='none';" class="block w-full text-left px-3.5 py-2 text-xs text-slate-100 hover:bg-sky-500/25 border-b border-slate-800 last:border-b-0 capitalize transition">+ ${n}</button>`).join("")
         : `<div class="px-3.5 py-3 text-[11px] text-slate-400 text-center">Nenhum nome salvo disponível.</div>`;
     }
     function quickAddEscalaName(nome) { if (!currentEscalaMinistros.includes(nome)) { currentEscalaMinistros.push(nome); renderEscalaChips(); renderEscalaQuickNames(); } }
@@ -2080,13 +2085,15 @@
         const box = document.getElementById(`diac-quick-${r.key}`); if (!box) return;
         const roleNames = new Set();
         Object.values(escalaMap.diaconato || {}).forEach(row => {
-          ((row.diaconato || {})[r.key] || []).forEach(n => roleNames.add(n));
+          ((row.diaconato || {})[r.key] || []).forEach(n => {
+            parseEscalaMinistros(n).forEach(single => roleNames.add(single));
+          });
         });
         const suggestions = Array.from(roleNames)
           .filter(n => !(currentDiaconatoRoles[r.key] || []).includes(n))
           .sort((a, b) => a.localeCompare(b, "pt-BR"));
         box.innerHTML = suggestions.length
-          ? suggestions.map(n => `<button type="button" onclick="quickAssignDiac('${r.key}','${n.replace(/'/g, "\\'")}'); document.getElementById('diac-quick-${r.key}').style.display='none';" class="w-full text-left px-3.5 py-2 text-xs text-slate-100 hover:bg-sky-500/25 border-b border-slate-800 last:border-b-0 capitalize transition">+ ${n}</button>`).join("")
+          ? suggestions.map(n => `<button type="button" onclick="quickAssignDiac('${r.key}','${n.replace(/'/g, "\\'")}'); document.getElementById('diac-quick-${r.key}').style.display='none';" class="block w-full text-left px-3.5 py-2 text-xs text-slate-100 hover:bg-sky-500/25 border-b border-slate-800 last:border-b-0 capitalize transition">+ ${n}</button>`).join("")
           : `<div class="px-3.5 py-3 text-[11px] text-slate-400 text-center">Nenhum nome salvo disponível.</div>`;
       });
     }
