@@ -189,7 +189,7 @@
       z-index: 80;
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
     }
-    .escala-dropdown-panel button {
+    .escala-dropdown-panel > button {
       display: block;
       width: 100%;
     }
@@ -2014,74 +2014,7 @@
         showEl("escala-fields-padrao", false); showEl("escala-fields-diaconato", true, "flex");
         const dObj = item.diaconato || {};
         currentDiaconatoRoles = { organizacao: [...(dObj.organizacao || [])], recepcao: [...(dObj.recepcao || [])], apoio_frente: [...(dObj.apoio_frente || [])], mesa: [...(dObj.mesa || [])] };
-        DIACONATO_ROLES.forEach(r => { document.getElementById(`inp-diac-${r.key}`).value = ""; renderDiacChips(r.key); });
-        renderDiacQuickNames();
-      } else {
-        showEl("escala-fields-diaconato", false); showEl("escala-fields-padrao", true, "flex");
-        showEl("escala-field-veste-wrap", min === "danca", "block");
-        currentEscalaMinistros = parseEscalaMinistros(item.ministros);
-        document.getElementById("inp-escala-novo-ministro").value = "";
-        document.getElementById("inp-escala-vestes").value = item.vestes || "";
-        renderEscalaChips(); renderEscalaQuickNames(); renderEscalaQuickVestes();
-      }
-      showEl("modal-escala-day", true, "flex");
-    }
-    function renderEscalaChips() {
-      document.getElementById("escala-ministros-chips").innerHTML = currentEscalaMinistros.length
-        ? currentEscalaMinistros.map((nome, idx) => `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-sky-500/15 border border-sky-400/60 text-xs text-white rounded">${nome}<button type="button" onclick="removeEscalaMinistroChip(${idx})" class="text-sky-300 hover:text-red-300 font-mono-tech text-[11px]">✕</button></span>`).join("")
-        : `<span class="text-[11px] font-mono-tech text-slate-500">Nenhum escalado adicionado ainda.</span>`;
-    }
-    function renderEscalaQuickNames() {
-      const allNames = new Set(); Object.values(escalaMap[currentEscalaMinisterio] || {}).forEach(row => parseEscalaMinistros(row.ministros).forEach(n => allNames.add(n)));
-      const suggestions = Array.from(allNames).filter(n => !currentEscalaMinistros.includes(n)).sort((a, b) => a.localeCompare(b, "pt-BR"));
-      const box = document.getElementById("escala-quick-names");
-      if (!box) return;
-      box.innerHTML = suggestions.length
-        ? suggestions.map(n => `<button type="button" onclick="quickAddEscalaName('${n.replace(/'/g, "\\'")}'); document.getElementById('escala-quick-names').style.display='none';" class="block w-full text-left px-3.5 py-2 text-xs text-slate-100 hover:bg-sky-500/25 border-b border-slate-800 last:border-b-0 capitalize transition">+ ${n}</button>`).join("")
-        : `<div class="px-3.5 py-3 text-[11px] text-slate-400 text-center">Nenhum nome salvo disponível.</div>`;
-    }
-    function quickAddEscalaName(nome) { if (!currentEscalaMinistros.includes(nome)) { currentEscalaMinistros.push(nome); renderEscalaChips(); renderEscalaQuickNames(); } }
-    function addEscalaMinistroChip() {
-      const inp = document.getElementById("inp-escala-novo-ministro"); const typed = inp.value.trim(); if (!typed) return;
-      parseEscalaMinistros(typed).forEach(nome => { if (!currentEscalaMinistros.includes(nome)) currentEscalaMinistros.push(nome); });
-      inp.value = ""; renderEscalaChips(); renderEscalaQuickNames(); inp.focus();
-    }
-    function removeEscalaMinistroChip(idx) { currentEscalaMinistros.splice(idx, 1); renderEscalaChips(); renderEscalaQuickNames(); }
-    function handleEscalaMinistroKey(e) { if (e.key === "Enter") { e.preventDefault(); addEscalaMinistroChip(); } }
-    function renderDiacChips(roleKey) {
-      const list = currentDiaconatoRoles[roleKey] || [];
-      document.getElementById(`diac-chips-${roleKey}`).innerHTML = list.length
-        ? list.map((nome, idx) => `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 bg-sky-500/15 border border-sky-400/60 text-xs text-white rounded">${nome}<button type="button" onclick="removeDiacChip('${roleKey}', ${idx})" class="text-sky-300 hover:text-red-300 font-mono-tech text-[11px]">✕</button></span>`).join("")
-        : `<span class="text-[11px] font-mono-tech text-slate-500">Vazio</span>`;
-    }
-    function addDiacChip(roleKey) {
-      const inp = document.getElementById(`inp-diac-${roleKey}`); const typed = inp.value.trim(); if (!typed) return;
-      parseEscalaMinistros(typed).forEach(nome => { if (!currentDiaconatoRoles[roleKey].includes(nome)) currentDiaconatoRoles[roleKey].push(nome); });
-      inp.value = ""; renderDiacChips(roleKey); renderDiacQuickNames(); inp.focus();
-    }
-    function removeDiacChip(roleKey, idx) { currentDiaconatoRoles[roleKey].splice(idx, 1); renderDiacChips(roleKey); renderDiacQuickNames(); }
-    function handleDiacKey(e, roleKey) { if (e.key === "Enter") { e.preventDefault(); addDiacChip(roleKey); } }
-    function renderEscalaQuickVestes() {
-      const box = document.getElementById("escala-quick-vestes");
-      if (!box) return;
-      const allVestes = new Set();
-      Object.values(escalaMap.danca || {}).forEach(row => {
-        const v = (row.vestes || "").trim();
-        if (v) allVestes.add(v);
-      });
-      const suggestions = Array.from(allVestes).sort((a, b) => a.localeCompare(b, "pt-BR"));
-      box.innerHTML = suggestions.length
-        ? suggestions.map(v => `<button type="button" onclick="quickSelectVeste('${v.replace(/'/g, "\\'")}')" class="w-full text-left px-3.5 py-2 text-xs text-slate-100 hover:bg-sky-500/25 border-b border-slate-800 last:border-b-0 transition">${v}</button>`).join("")
-        : `<div class="px-3.5 py-3 text-[11px] text-slate-400 text-center">Nenhuma veste salva disponível.</div>`;
-    }
-    function quickSelectVeste(val) {
-      const inp = document.getElementById("inp-escala-vestes");
-      if (inp) inp.value = val;
-      const box = document.getElementById("escala-quick-vestes");
-      if (box) box.style.display = "none";
-    }
-    function renderDiacQuickNames() {
-      DIACONATO_ROLES.forEach(r => {
+        DIACONATO_ROLES.forEach(r => {
         const box = document.getElementById(`diac-quick-${r.key}`); if (!box) return;
         const roleNames = new Set();
         Object.values(escalaMap.diaconato || {}).forEach(row => {
@@ -2093,10 +2026,17 @@
           .filter(n => !(currentDiaconatoRoles[r.key] || []).includes(n))
           .sort((a, b) => a.localeCompare(b, "pt-BR"));
         box.innerHTML = suggestions.length
-          ? suggestions.map(n => `<button type="button" onclick="quickAssignDiac('${r.key}','${n.replace(/'/g, "\\'")}'); document.getElementById('diac-quick-${r.key}').style.display='none';" class="block w-full text-left px-3.5 py-2 text-xs text-slate-100 hover:bg-sky-500/25 border-b border-slate-800 last:border-b-0 capitalize transition">+ ${n}</button>`).join("")
+          ? suggestions.map(n => {
+              const esc = n.replace(/'/g, "\'");
+              return `<div class="flex items-center justify-between px-3.5 py-2 text-xs text-slate-100 hover:bg-sky-500/25 border-b border-slate-800 last:border-b-0 transition">
+                <button type="button" onclick="quickAssignDiac('${r.key}','${esc}'); document.getElementById('diac-quick-${r.key}').style.display='none';" class="flex-1 text-left capitalize truncate pr-2">+ ${n}</button>
+                <button type="button" onclick="removeSavedNameFromEscala('${esc}', '${r.key}', event)" title="Remover nome da lista" class="px-1.5 py-0.5 rounded bg-red-950/70 hover:bg-red-700 text-red-300 hover:text-white font-mono-tech text-[10px] shrink-0 transition">✕</button>
+              </div>`;
+            }).join("")
           : `<div class="px-3.5 py-3 text-[11px] text-slate-400 text-center">Nenhum nome salvo disponível.</div>`;
       });
     }
+
     function quickAssignDiac(roleKey, nome) { if (!currentDiaconatoRoles[roleKey].includes(nome)) { currentDiaconatoRoles[roleKey].push(nome); renderDiacChips(roleKey); renderDiacQuickNames(); } }
     function closeEscalaModal() { showEl("modal-escala-day", false); selectedEscalaIso = null; currentEscalaMinistros = []; currentDiaconatoRoles = { organizacao: [], recepcao: [], apoio_frente: [], mesa: [] }; }
 
