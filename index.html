@@ -869,45 +869,71 @@
           </div>
           <div id="escala-field-veste-wrap">
             <label class="block font-mono-tech text-[10px] uppercase text-slate-400 mb-1">Veste do Dia</label>
-            <input id="inp-escala-vestes" type="text" placeholder="Ex: Legging preta, collant branco e faixa dourada" class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 text-xs text-white rounded-lg" />
+            <div class="relative">
+              <input id="inp-escala-vestes" type="text" autocomplete="off" placeholder="Ex: Legging preta, collant branco e faixa dourada" class="w-full pl-3.5 pr-10 py-2.5 bg-slate-900 border border-slate-700 text-xs text-white rounded-lg" />
+              <button type="button" onclick="toggleEscalaDropdown('escala-quick-vestes', event)" title="Escolher veste salva" class="absolute right-1.5 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center rounded-md bg-sky-500/20 hover:bg-sky-500/40 text-sky-300 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <div id="escala-quick-vestes" style="display:none;" class="escala-dropdown-panel"></div>
+            </div>
           </div>
         </div>
         <div id="escala-fields-diaconato" style="display:none;" class="flex flex-col gap-3.5">
           <div class="bg-slate-900/60 border border-slate-800 p-3 rounded-lg">
             <label class="block font-mono-tech text-[10px] uppercase text-sky-300 mb-1.5">Organização</label>
-            <div class="flex gap-2">
-              <input id="inp-diac-organizacao" type="text" onkeydown="handleDiacKey(event, 'organizacao')" placeholder="Nome(s) para Organização" class="flex-1 px-3 py-1.5 bg-slate-950 border border-slate-700 text-xs text-white rounded" />
-              <button type="button" onclick="addDiacChip('organizacao')" class="px-3 py-1.5 bg-sky-500/20 border border-sky-400 text-sky-300 text-xs font-mono-tech font-bold rounded">+ Add</button>
+            <div class="flex gap-2 relative">
+              <div class="relative flex-1">
+                <input id="inp-diac-organizacao" type="text" autocomplete="off" onkeydown="handleDiacKey(event, 'organizacao')" placeholder="Ex: JOAO E MARIA, ANA" class="w-full pl-3 pr-9 py-1.5 bg-slate-950 border border-slate-700 text-xs text-white rounded" />
+                <button type="button" onclick="toggleEscalaDropdown('diac-quick-organizacao', event)" title="Escolher nome salvo" class="absolute right-1 top-1/2 -translate-y-1/2 w-6 h-6 flex items-center justify-center rounded bg-sky-500/20 hover:bg-sky-500/40 text-sky-300 transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+                <div id="diac-quick-organizacao" style="display:none;" class="escala-dropdown-panel"></div>
+              </div>
+              <button type="button" onclick="addDiacChip('organizacao')" class="px-3 py-1.5 bg-sky-500/20 border border-sky-400 text-sky-300 text-xs font-mono-tech font-bold rounded shrink-0">+ Add</button>
             </div>
             <div id="diac-chips-organizacao" class="flex flex-wrap gap-1.5 mt-2 min-h-[22px]"></div>
-            <div id="diac-quick-organizacao" class="flex flex-wrap gap-1 mt-1.5"></div>
           </div>
           <div class="bg-slate-900/60 border border-slate-800 p-3 rounded-lg">
             <label class="block font-mono-tech text-[10px] uppercase text-sky-300 mb-1.5">Recepção</label>
-            <div class="flex gap-2">
-              <input id="inp-diac-recepcao" type="text" onkeydown="handleDiacKey(event, 'recepcao')" placeholder="Nome(s) para Recepção" class="flex-1 px-3 py-1.5 bg-slate-950 border border-slate-700 text-xs text-white rounded" />
-              <button type="button" onclick="addDiacChip('recepcao')" class="px-3 py-1.5 bg-sky-500/20 border border-sky-400 text-sky-300 text-xs font-mono-tech font-bold rounded">+ Add</button>
+            <div class="flex gap-2 relative">
+              <div class="relative flex-1">
+                <input id="inp-diac-recepcao" type="text" autocomplete="off" onkeydown="handleDiacKey(event, 'recepcao')" placeholder="Ex: JOAO E MARIA, ANA" class="w-full pl-3 pr-9 py-1.5 bg-slate-950 border border-slate-700 text-xs text-white rounded" />
+                <button type="button" onclick="toggleEscalaDropdown('diac-quick-recepcao', event)" title="Escolher nome salvo" class="absolute right-1 top-1/2 -translate-y-1/2 w-6 h-6 flex items-center justify-center rounded bg-sky-500/20 hover:bg-sky-500/40 text-sky-300 transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+                <div id="diac-quick-recepcao" style="display:none;" class="escala-dropdown-panel"></div>
+              </div>
+              <button type="button" onclick="addDiacChip('recepcao')" class="px-3 py-1.5 bg-sky-500/20 border border-sky-400 text-sky-300 text-xs font-mono-tech font-bold rounded shrink-0">+ Add</button>
             </div>
             <div id="diac-chips-recepcao" class="flex flex-wrap gap-1.5 mt-2 min-h-[22px]"></div>
-            <div id="diac-quick-recepcao" class="flex flex-wrap gap-1 mt-1.5"></div>
           </div>
           <div class="bg-slate-900/60 border border-slate-800 p-3 rounded-lg">
             <label class="block font-mono-tech text-[10px] uppercase text-sky-300 mb-1.5">Apoio Frente</label>
-            <div class="flex gap-2">
-              <input id="inp-diac-apoio_frente" type="text" onkeydown="handleDiacKey(event, 'apoio_frente')" placeholder="Nome(s) para Apoio Frente" class="flex-1 px-3 py-1.5 bg-slate-950 border border-slate-700 text-xs text-white rounded" />
-              <button type="button" onclick="addDiacChip('apoio_frente')" class="px-3 py-1.5 bg-sky-500/20 border border-sky-400 text-sky-300 text-xs font-mono-tech font-bold rounded">+ Add</button>
+            <div class="flex gap-2 relative">
+              <div class="relative flex-1">
+                <input id="inp-diac-apoio_frente" type="text" autocomplete="off" onkeydown="handleDiacKey(event, 'apoio_frente')" placeholder="Ex: JOAO E MARIA, ANA" class="w-full pl-3 pr-9 py-1.5 bg-slate-950 border border-slate-700 text-xs text-white rounded" />
+                <button type="button" onclick="toggleEscalaDropdown('diac-quick-apoio_frente', event)" title="Escolher nome salvo" class="absolute right-1 top-1/2 -translate-y-1/2 w-6 h-6 flex items-center justify-center rounded bg-sky-500/20 hover:bg-sky-500/40 text-sky-300 transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+                <div id="diac-quick-apoio_frente" style="display:none;" class="escala-dropdown-panel"></div>
+              </div>
+              <button type="button" onclick="addDiacChip('apoio_frente')" class="px-3 py-1.5 bg-sky-500/20 border border-sky-400 text-sky-300 text-xs font-mono-tech font-bold rounded shrink-0">+ Add</button>
             </div>
             <div id="diac-chips-apoio_frente" class="flex flex-wrap gap-1.5 mt-2 min-h-[22px]"></div>
-            <div id="diac-quick-apoio_frente" class="flex flex-wrap gap-1 mt-1.5"></div>
           </div>
           <div class="bg-slate-900/60 border border-slate-800 p-3 rounded-lg">
             <label class="block font-mono-tech text-[10px] uppercase text-sky-300 mb-1.5">Mesa</label>
-            <div class="flex gap-2">
-              <input id="inp-diac-mesa" type="text" onkeydown="handleDiacKey(event, 'mesa')" placeholder="Nome(s) para Mesa" class="flex-1 px-3 py-1.5 bg-slate-950 border border-slate-700 text-xs text-white rounded" />
-              <button type="button" onclick="addDiacChip('mesa')" class="px-3 py-1.5 bg-sky-500/20 border border-sky-400 text-sky-300 text-xs font-mono-tech font-bold rounded">+ Add</button>
+            <div class="flex gap-2 relative">
+              <div class="relative flex-1">
+                <input id="inp-diac-mesa" type="text" autocomplete="off" onkeydown="handleDiacKey(event, 'mesa')" placeholder="Ex: JOAO E MARIA, ANA" class="w-full pl-3 pr-9 py-1.5 bg-slate-950 border border-slate-700 text-xs text-white rounded" />
+                <button type="button" onclick="toggleEscalaDropdown('diac-quick-mesa', event)" title="Escolher nome salvo" class="absolute right-1 top-1/2 -translate-y-1/2 w-6 h-6 flex items-center justify-center rounded bg-sky-500/20 hover:bg-sky-500/40 text-sky-300 transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+                <div id="diac-quick-mesa" style="display:none;" class="escala-dropdown-panel"></div>
+              </div>
+              <button type="button" onclick="addDiacChip('mesa')" class="px-3 py-1.5 bg-sky-500/20 border border-sky-400 text-sky-300 text-xs font-mono-tech font-bold rounded shrink-0">+ Add</button>
             </div>
             <div id="diac-chips-mesa" class="flex flex-wrap gap-1.5 mt-2 min-h-[22px]"></div>
-            <div id="diac-quick-mesa" class="flex flex-wrap gap-1 mt-1.5"></div>
           </div>
         </div>
         <div>
@@ -1991,7 +2017,7 @@
         currentEscalaMinistros = parseEscalaMinistros(item.ministros);
         document.getElementById("inp-escala-novo-ministro").value = "";
         document.getElementById("inp-escala-vestes").value = item.vestes || "";
-        renderEscalaChips(); renderEscalaQuickNames();
+        renderEscalaChips(); renderEscalaQuickNames(); renderEscalaQuickVestes();
       }
       showEl("modal-escala-day", true, "flex");
     }
@@ -2030,15 +2056,41 @@
     }
     function removeDiacChip(roleKey, idx) { currentDiaconatoRoles[roleKey].splice(idx, 1); renderDiacChips(roleKey); renderDiacQuickNames(); }
     function handleDiacKey(e, roleKey) { if (e.key === "Enter") { e.preventDefault(); addDiacChip(roleKey); } }
+    function renderEscalaQuickVestes() {
+      const box = document.getElementById("escala-quick-vestes");
+      if (!box) return;
+      const allVestes = new Set();
+      Object.values(escalaMap.danca || {}).forEach(row => {
+        const v = (row.vestes || "").trim();
+        if (v) allVestes.add(v);
+      });
+      const suggestions = Array.from(allVestes).sort((a, b) => a.localeCompare(b, "pt-BR"));
+      box.innerHTML = suggestions.length
+        ? suggestions.map(v => `<button type="button" onclick="quickSelectVeste('${v.replace(/'/g, "\\'")}')" class="w-full text-left px-3.5 py-2 text-xs text-slate-100 hover:bg-sky-500/25 border-b border-slate-800 last:border-b-0 transition">${v}</button>`).join("")
+        : `<div class="px-3.5 py-3 text-[11px] text-slate-400 text-center">Nenhuma veste salva disponível.</div>`;
+    }
+    function quickSelectVeste(val) {
+      const inp = document.getElementById("inp-escala-vestes");
+      if (inp) inp.value = val;
+      const box = document.getElementById("escala-quick-vestes");
+      if (box) box.style.display = "none";
+    }
     function renderDiacQuickNames() {
       DIACONATO_ROLES.forEach(r => {
         const box = document.getElementById(`diac-quick-${r.key}`); if (!box) return;
-        const roleNames = new Set(); Object.values(escalaMap.diaconato || {}).forEach(row => ((row.diaconato || {})[r.key] || []).forEach(n => roleNames.add(n)));
-        const suggestions = Array.from(roleNames).filter(n => !(currentDiaconatoRoles[r.key] || []).includes(n)).slice(0, 8);
-        box.innerHTML = suggestions.map(n => `<button type="button" onclick="quickAssignDiac('${r.key}','${n.replace(/'/g, "\\'")}')" class="px-2 py-0.5 bg-slate-900 border border-slate-700 hover:border-sky-400 text-[10px] text-slate-300 rounded">+ ${n}</button>`).join("");
+        const roleNames = new Set();
+        Object.values(escalaMap.diaconato || {}).forEach(row => {
+          ((row.diaconato || {})[r.key] || []).forEach(n => roleNames.add(n));
+        });
+        const suggestions = Array.from(roleNames)
+          .filter(n => !(currentDiaconatoRoles[r.key] || []).includes(n))
+          .sort((a, b) => a.localeCompare(b, "pt-BR"));
+        box.innerHTML = suggestions.length
+          ? suggestions.map(n => `<button type="button" onclick="quickAssignDiac('${r.key}','${n.replace(/'/g, "\\'")}'); document.getElementById('diac-quick-${r.key}').style.display='none';" class="w-full text-left px-3.5 py-2 text-xs text-slate-100 hover:bg-sky-500/25 border-b border-slate-800 last:border-b-0 capitalize transition">+ ${n}</button>`).join("")
+          : `<div class="px-3.5 py-3 text-[11px] text-slate-400 text-center">Nenhum nome salvo disponível.</div>`;
       });
     }
-    function quickAssignDiac(roleKey, nome) { if (!currentDiaconatoRoles[roleKey].includes(nome)) { currentDiaconatoRoles[roleKey].push(nome); renderDiacChips(roleKey); } }
+    function quickAssignDiac(roleKey, nome) { if (!currentDiaconatoRoles[roleKey].includes(nome)) { currentDiaconatoRoles[roleKey].push(nome); renderDiacChips(roleKey); renderDiacQuickNames(); } }
     function closeEscalaModal() { showEl("modal-escala-day", false); selectedEscalaIso = null; currentEscalaMinistros = []; currentDiaconatoRoles = { organizacao: [], recepcao: [], apoio_frente: [], mesa: [] }; }
 
     async function saveEscalaDay(e) {
