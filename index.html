@@ -363,21 +363,8 @@
             <h1 id="hero-title" class="text-3xl sm:text-5xl font-extrabold tracking-tight uppercase text-white">SANTUÁRIO DA FÉ</h1>
             <p id="hero-subtitle" class="text-sm sm:text-base text-slate-200/90 mt-3 max-w-xl mx-auto leading-relaxed">Gestão, comunhão e serviço em um só lugar.</p>
           </div>
-          <div id="public-aviso-wrap" style="display:none;" class="max-w-5xl mx-auto w-full animate-view-in">
-            <div onclick="openAvisoModal()" class="card-dark overflow-hidden border border-amber-400/40 shadow-2xl grid md:grid-cols-12 cursor-pointer hover:border-amber-400 transition">
-              <div id="public-aviso-img-col" class="md:col-span-7 bg-slate-950/70">
-                <img id="public-aviso-img" src="" alt="Aviso da Igreja" loading="lazy" decoding="async" class="w-full h-64 sm:h-80 md:h-full max-h-[420px] object-cover" />
-              </div>
-              <div id="public-aviso-text-col" class="md:col-span-5 p-6 sm:p-8 flex flex-col justify-center gap-3">
-                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-destaque">
-                  <span class="w-2 h-2 rounded-full bg-destaque animate-pulse"></span>
-                  Comunicado Importante
-                </span>
-                <h2 id="public-aviso-title" class="text-xl sm:text-2xl font-extrabold text-white leading-snug"></h2>
-                <p id="public-aviso-text" class="text-sm sm:text-base text-slate-200/95 leading-relaxed whitespace-pre-line"></p>
-                <span class="text-[11px] font-mono-tech text-slate-400 mt-1">Clique para ampliar</span>
-              </div>
-            </div>
+          <div id="public-aviso-wrap" style="display:none;" class="max-w-5xl mx-auto w-full animate-view-in flex flex-col gap-3">
+            <div id="public-avisos-list" class="flex flex-col gap-4"></div>
           </div>
           <div id="sec-historia" class="max-w-3xl mx-auto w-full scroll-mt-24">
             <p class="text-xs font-semibold uppercase tracking-[0.18em] text-destaque mb-1">Sobre nós</p>
@@ -773,14 +760,17 @@
             </form>
           </div>
           <div class="card-dark p-6">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3 mb-5">
               <div>
-                <h3 class="text-base font-bold text-white">Comunicado em Destaque na Página Principal</h3>
-                <p class="text-xs text-slate-400 mt-0.5">Aparece na página e também abre automaticamente em janela maior na primeira visita.</p>
+                <h3 class="text-base font-bold text-white">Comunicados em Destaque (máx. 3)</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Aparecem na página principal e abrem em janela maior ao clicar.</p>
               </div>
-              <button type="button" id="btn-clear-aviso" style="display:none;" onclick="clearMainAviso()" class="px-3 py-1.5 border border-red-700/70 text-red-300 text-xs font-mono-tech rounded-lg">Remover Aviso</button>
+              <div class="flex items-center gap-2">
+                <span id="aviso-count-badge" class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-[11px] font-mono-tech text-amber-300">0 / 3</span>
+                <button type="button" id="btn-clear-aviso" style="display:none;" onclick="clearMainAviso()" class="px-3 py-1.5 border border-red-700/70 text-red-300 text-xs font-mono-tech rounded-lg">Limpar Todos</button>
+              </div>
             </div>
-            <form onsubmit="saveMainAviso(event)" class="grid md:grid-cols-2 gap-4">
+            <form onsubmit="saveMainAviso(event)" class="grid md:grid-cols-2 gap-4 mb-6">
               <div class="flex flex-col gap-2.5">
                 <label class="text-xs font-bold text-white">Foto Grande do Comunicado (opcional)</label>
                 <input id="cfg-aviso-file" type="file" accept="image/*" onchange="handleAvisoPhotoUpload(event)" class="w-full text-xs text-slate-300" />
@@ -798,9 +788,10 @@
                     <textarea id="cfg-aviso-text" rows="4" placeholder="Escreva os detalhes, horário ou convite..." class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 text-xs text-white rounded-lg"></textarea>
                   </div>
                 </div>
-                <button type="submit" class="btn-dynamic self-end px-6 py-2.5 bg-destaque text-slate-950 text-xs font-bold uppercase tracking-wider">Publicar Comunicado</button>
+                <button type="submit" class="btn-dynamic self-end px-6 py-2.5 bg-destaque text-slate-950 text-xs font-bold uppercase tracking-wider">Adicionar Comunicado</button>
               </div>
             </form>
+            <div id="admin-avisos-list" class="flex flex-col gap-2.5"></div>
           </div>
         </section>
         <section id="admin-sec-ministros" style="display:none;" class="flex flex-col gap-6">
@@ -1474,22 +1465,38 @@
       } catch (err) { console.error("Erro Supabase:", err); }
     }
 
-    function maybeShowAvisoPopupOnFirstVisit() {
-      const avisoImg = (siteConfig.aviso_img || "").trim();
-      const avisoTitle = (siteConfig.aviso_title || "").trim();
-      const avisoText = (siteConfig.aviso_text || "").trim();
-      if (!avisoImg && !avisoTitle && !avisoText) return;
-      openAvisoModal();
+    function getAvisosList() {
+      const MAX_AVISOS = 3;
+      const rawList = (siteConfig.avisos_list || "").trim();
+      if (rawList) {
+        try {
+          const parsed = JSON.parse(rawList);
+          if (Array.isArray(parsed)) {
+            return parsed.filter(a => a && ((a.img || "").trim() || (a.title || "").trim() || (a.text || "").trim())).slice(0, MAX_AVISOS);
+          }
+        } catch (_) {}
+      }
+      const legacyImg = (siteConfig.aviso_img || "").trim();
+      const legacyTitle = (siteConfig.aviso_title || "").trim();
+      const legacyText = (siteConfig.aviso_text || "").trim();
+      if (legacyImg || legacyTitle || legacyText) {
+        return [{ img: legacyImg, title: legacyTitle, text: legacyText }];
+      }
+      return [];
     }
-    function openAvisoModal() {
-      const avisoImg = (siteConfig.aviso_img || "").trim();
-      const avisoTitle = (siteConfig.aviso_title || "").trim();
-      const avisoText = (siteConfig.aviso_text || "").trim();
-      if (!avisoImg && !avisoTitle && !avisoText) return;
+    function maybeShowAvisoPopupOnFirstVisit() {
+      const list = getAvisosList();
+      if (!list.length) return;
+      openAvisoModal(0);
+    }
+    function openAvisoModal(idx = 0) {
+      const list = getAvisosList();
+      if (!list.length) return;
+      const item = list[Math.max(0, Math.min(idx, list.length - 1))];
       const imgEl = document.getElementById("aviso-popup-img");
-      if (avisoImg) { imgEl.src = avisoImg; imgEl.style.display = "block"; } else { imgEl.style.display = "none"; }
-      document.getElementById("aviso-popup-title").textContent = avisoTitle;
-      document.getElementById("aviso-popup-text").textContent = avisoText;
+      if (item.img) { imgEl.src = item.img; imgEl.style.display = "block"; } else { imgEl.style.display = "none"; }
+      document.getElementById("aviso-popup-title").textContent = item.title || "";
+      document.getElementById("aviso-popup-text").textContent = item.text || "";
       showEl("modal-aviso-popup", true, "flex");
     }
     function closeAvisoModal() { showEl("modal-aviso-popup", false); }
@@ -1510,26 +1517,30 @@
         if (el) el.src = logoSrc;
       });
 
-      const avisoImg = (siteConfig.aviso_img || "").trim();
-      const avisoTitle = (siteConfig.aviso_title || "").trim();
-      const avisoText = (siteConfig.aviso_text || "").trim();
+      const avisosList = getAvisosList();
       const avisoWrap = document.getElementById("public-aviso-wrap");
-      if (avisoImg || avisoTitle || avisoText) {
-        const imgCol = document.getElementById("public-aviso-img-col");
-        const textCol = document.getElementById("public-aviso-text-col");
-        const imgEl = document.getElementById("public-aviso-img");
-        if (avisoImg) {
-          imgEl.src = avisoImg; imgCol.style.display = "block";
-          textCol.className = "md:col-span-5 p-6 sm:p-8 flex flex-col justify-center gap-3";
-        } else {
-          imgCol.style.display = "none";
-          textCol.className = "md:col-span-12 p-6 sm:p-8 flex flex-col justify-center gap-3";
-        }
-        document.getElementById("public-aviso-title").textContent = avisoTitle;
-        document.getElementById("public-aviso-title").style.display = avisoTitle ? "block" : "none";
-        document.getElementById("public-aviso-text").textContent = avisoText;
-        document.getElementById("public-aviso-text").style.display = avisoText ? "block" : "none";
-        avisoWrap.style.display = "block";
+      const avisosListEl = document.getElementById("public-avisos-list");
+      if (avisosList.length) {
+        avisosListEl.innerHTML = avisosList.map((a, idx) => {
+          const img = (a.img || "").trim();
+          const title = (a.title || "").trim();
+          const text = (a.text || "").trim();
+          const textColClass = img ? "md:col-span-5 p-6 sm:p-8 flex flex-col justify-center gap-3" : "md:col-span-12 p-6 sm:p-8 flex flex-col justify-center gap-3";
+          return `
+            <div onclick="openAvisoModal(${idx})" class="card-dark overflow-hidden border border-amber-400/40 shadow-2xl grid md:grid-cols-12 cursor-pointer hover:border-amber-400 transition">
+              ${img ? `<div class="md:col-span-7 bg-slate-950/70"><img src="${img}" alt="Aviso da Igreja" loading="lazy" decoding="async" class="w-full h-64 sm:h-80 md:h-full max-h-[420px] object-cover" /></div>` : ""}
+              <div class="${textColClass}">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-destaque">
+                  <span class="w-2 h-2 rounded-full bg-destaque animate-pulse"></span>
+                  Comunicado ${avisosList.length > 1 ? `${idx + 1} de ${avisosList.length}` : "Importante"}
+                </span>
+                ${title ? `<h2 class="text-xl sm:text-2xl font-extrabold text-white leading-snug">${title}</h2>` : ""}
+                ${text ? `<p class="text-sm sm:text-base text-slate-200/95 leading-relaxed whitespace-pre-line">${text}</p>` : ""}
+                <span class="text-[11px] font-mono-tech text-slate-400 mt-1">Clique para ampliar</span>
+              </div>
+            </div>`;
+        }).join("");
+        avisoWrap.style.display = "flex";
       } else { avisoWrap.style.display = "none"; }
 
       const paragraphs = history.split("\n").map(p => p.trim()).filter(Boolean);
@@ -1609,13 +1620,23 @@
           if (savedUrl && prev) { prev.src = savedUrl; prev.style.display = "block"; if (clearBtn) clearBtn.style.display = "inline-block"; }
           else if (prev) { prev.src = ""; prev.style.display = "none"; if (clearBtn) clearBtn.style.display = "none"; }
         });
-        document.getElementById("cfg-aviso-title").value = avisoTitle;
-        document.getElementById("cfg-aviso-text").value = avisoText;
-        const avisoUrlInput = document.getElementById("cfg-aviso-url");
-        const avisoPrev = document.getElementById("cfg-aviso-prev");
-        if (avisoUrlInput) avisoUrlInput.value = avisoImg.startsWith("data:") ? "" : avisoImg;
-        if (avisoImg) { avisoPrev.src = avisoImg; avisoPrev.style.display = "block"; } else { avisoPrev.src = ""; avisoPrev.style.display = "none"; }
-        showEl("btn-clear-aviso", Boolean(avisoImg || avisoTitle || avisoText), "inline-block");
+        const badgeEl = document.getElementById("aviso-count-badge");
+        if (badgeEl) badgeEl.textContent = `${avisosList.length} / 3`;
+        showEl("btn-clear-aviso", avisosList.length > 0, "inline-block");
+        const admListEl = document.getElementById("admin-avisos-list");
+        if (admListEl) {
+          admListEl.innerHTML = avisosList.length ? avisosList.map((a, idx) => `
+            <div class="flex items-center justify-between gap-3 p-3 bg-slate-950 border border-slate-800 rounded-lg text-xs">
+              <div class="flex items-center gap-3 min-w-0">
+                ${a.img ? `<img src="${a.img}" class="w-14 h-10 object-cover rounded border border-slate-700 shrink-0" />` : `<div class="w-14 h-10 rounded bg-slate-900 border border-slate-800 flex items-center justify-center font-mono-tech text-[10px] text-amber-300 shrink-0">#${idx + 1}</div>`}
+                <div class="min-w-0">
+                  <p class="font-bold text-white truncate">${a.title || `Comunicado ${idx + 1}`}</p>
+                  <p class="text-[11px] text-slate-400 truncate">${a.text || ""}</p>
+                </div>
+              </div>
+              <button type="button" onclick="deleteMainAviso(${idx})" class="px-3 py-1.5 border border-red-700/70 text-red-300 text-xs font-mono-tech rounded-lg shrink-0">Excluir</button>
+            </div>`).join("") : `<p class="text-xs font-mono-tech text-slate-500 text-center py-2">// nenhum comunicado ativo (máx. 3)</p>`;
+        }
       }
     }
 
@@ -2768,32 +2789,56 @@
     }
     async function saveMainAviso(e) {
       e.preventDefault(); if (!isAuthenticated()) return;
+      const currentList = getAvisosList();
+      if (currentList.length >= 3) return showToast("Limite atingido: no máximo 3 comunicados.");
       const title = document.getElementById("cfg-aviso-title").value.trim();
       const text = document.getElementById("cfg-aviso-text").value.trim();
       const typedUrl = document.getElementById("cfg-aviso-url").value.trim();
-      const updates = [
-        { chave: "aviso_title", valor: title, alterado_por: currentMinistro.nome },
-        { chave: "aviso_text", valor: text, alterado_por: currentMinistro.nome }
-      ];
-      if (uploadedAvisoPhoto) updates.push({ chave: "aviso_img", valor: uploadedAvisoPhoto, alterado_por: currentMinistro.nome });
-      else if (typedUrl) updates.push({ chave: "aviso_img", valor: typedUrl, alterado_por: currentMinistro.nome });
-      await sb.from("igreja_config").upsert(updates, { onConflict: "chave" });
-      await logMinistroAction("Publicou comunicado principal");
+      const img = uploadedAvisoPhoto || typedUrl;
+      if (!img && !title && !text) return showToast("Preencha título, texto ou foto do comunicado.");
+      const nextList = [...currentList, { title, text, img }].slice(0, 3);
+      await sb.from("igreja_config").upsert([
+        { chave: "avisos_list", valor: JSON.stringify(nextList), alterado_por: currentMinistro.nome },
+        { chave: "aviso_title", valor: nextList[0]?.title || "", alterado_por: currentMinistro.nome },
+        { chave: "aviso_text", valor: nextList[0]?.text || "", alterado_por: currentMinistro.nome },
+        { chave: "aviso_img", valor: nextList[0]?.img || "", alterado_por: currentMinistro.nome }
+      ], { onConflict: "chave" });
+      await logMinistroAction(`Adicionou comunicado (${nextList.length}/3)`);
       uploadedAvisoPhoto = "";
+      document.getElementById("cfg-aviso-title").value = "";
+      document.getElementById("cfg-aviso-text").value = "";
+      document.getElementById("cfg-aviso-url").value = "";
+      document.getElementById("cfg-aviso-file").value = "";
+      document.getElementById("cfg-aviso-prev").src = "";
+      document.getElementById("cfg-aviso-prev").style.display = "none";
       await refreshAllData(false);
-      showToast("Comunicado publicado!");
+      showToast("Comunicado adicionado!");
+    }
+    async function deleteMainAviso(idx) {
+      if (!isAuthenticated()) return;
+      const nextList = getAvisosList().filter((_, i) => i !== idx);
+      await sb.from("igreja_config").upsert([
+        { chave: "avisos_list", valor: JSON.stringify(nextList), alterado_por: currentMinistro.nome },
+        { chave: "aviso_title", valor: nextList[0]?.title || "", alterado_por: currentMinistro.nome },
+        { chave: "aviso_text", valor: nextList[0]?.text || "", alterado_por: currentMinistro.nome },
+        { chave: "aviso_img", valor: nextList[0]?.img || "", alterado_por: currentMinistro.nome }
+      ], { onConflict: "chave" });
+      await logMinistroAction(`Removeu comunicado #${idx + 1}`);
+      await refreshAllData(false);
+      showToast("Comunicado removido.");
     }
     async function clearMainAviso() {
-      if (!isAuthenticated() || !confirm("Remover o comunicado da página principal?")) return;
+      if (!isAuthenticated() || !confirm("Remover todos os comunicados da página principal?")) return;
       uploadedAvisoPhoto = "";
       await sb.from("igreja_config").upsert([
+        { chave: "avisos_list", valor: "[]", alterado_por: currentMinistro.nome },
         { chave: "aviso_title", valor: "", alterado_por: currentMinistro.nome },
         { chave: "aviso_text", valor: "", alterado_por: currentMinistro.nome },
         { chave: "aviso_img", valor: "", alterado_por: currentMinistro.nome }
       ], { onConflict: "chave" });
-      await logMinistroAction("Removeu comunicado principal");
+      await logMinistroAction("Removeu todos os comunicados");
       await refreshAllData(false);
-      showToast("Comunicado removido.");
+      showToast("Comunicados removidos.");
     }
 
     async function changeOwnPassword(e) {
