@@ -52,52 +52,23 @@
       position: relative;
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
     }
-    .card-dark:hover {
-      border-color: color-mix(in srgb, var(--cor-destaque) 55%, rgba(226, 232, 240, 0.28));
-    }
+    .card-dark:hover { border-color: color-mix(in srgb, var(--cor-destaque) 55%, rgba(226, 232, 240, 0.28)); }
     .destaque-transparent-stage { background: transparent; }
     .destaque-card {
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 16px;
-      overflow: hidden;
-      cursor: pointer;
+      background: transparent; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px;
+      overflow: hidden; cursor: pointer;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
     }
     .destaque-card:hover {
-      transform: translateY(-6px) scale(1.015);
-      border-color: var(--cor-destaque);
+      transform: translateY(-6px) scale(1.015); border-color: var(--cor-destaque);
       box-shadow: 0 20px 42px -14px rgba(0, 0, 0, 0.72), 0 0 24px -8px color-mix(in srgb, var(--cor-destaque) 45%, transparent);
     }
-    .destaque-media-wrap {
-      position: relative;
-      overflow: hidden;
-      border-radius: 14px 14px 0 0;
-      height: 14rem;
-      background: rgba(15, 23, 42, 0.7);
-    }
-    .destaque-slides-rail {
-      display: flex;
-      height: 100%;
-      width: 100%;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
-    }
-    .destaque-slides-rail img {
-      flex: 0 0 100%;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .destaque-media-wrap { position: relative; overflow: hidden; border-radius: 14px 14px 0 0; height: 14rem; background: rgba(15, 23, 42, 0.7); }
+    .destaque-slides-rail { display: flex; height: 100%; width: 100%; transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
+    .destaque-slides-rail img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
     .destaque-card:hover .destaque-slides-rail img { transform: scale(1.04); }
     .carousel-viewport { overflow: hidden; width: 100%; }
-    .carousel-sliding-track {
-      display: flex;
-      gap: 1.5rem;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
-    }
+    .carousel-sliding-track { display: flex; gap: 1.5rem; transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
     .carousel-slide-item { flex: 0 0 100%; min-width: 0; }
     @media (min-width: 640px) { .carousel-slide-item { flex: 0 0 calc((100% - 1.5rem) / 2); } }
     @media (min-width: 1024px) { .carousel-slide-item { flex: 0 0 calc((100% - 3rem) / 3); } }
@@ -109,8 +80,7 @@
     }
     .spotlight-card:hover::before { opacity: 1; }
     .history-photo-card {
-      overflow: hidden; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(15, 23, 42, 0.35);
+      overflow: hidden; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(15, 23, 42, 0.35);
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
     }
     .history-photo-card:hover { transform: translateY(-4px); border-color: var(--cor-destaque); box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.65); }
@@ -122,61 +92,69 @@
     }
     .btn-dynamic:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--cor-destaque) 50%, transparent); }
     .btn-dynamic:active { transform: translateY(0px) scale(0.98); }
-    @keyframes ambientFloat {
-      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-      50% { transform: translate3d(24px, -18px, 0) scale(1.06); }
-    }
+    @keyframes ambientFloat { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(24px, -18px, 0) scale(1.06); } }
     .ambient-orb {
       position: fixed; width: 440px; height: 440px; border-radius: 9999px; pointer-events: none;
-      filter: blur(115px); opacity: 0.15; background: var(--cor-destaque); z-index: 0;
-      animation: ambientFloat 12s ease-in-out infinite;
+      filter: blur(115px); opacity: 0.15; background: var(--cor-destaque); z-index: 0; animation: ambientFloat 12s ease-in-out infinite;
     }
-    @keyframes fadeSlideIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes fadeSlideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     .animate-view-in { animation: fadeSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes jesusEdgePeek { 0%, 100% { transform: translateX(0px) rotate(-3deg); } 50% { transform: translateX(-8px) rotate(-6deg); } }
+    .jesus-widget { position: fixed; right: -14px; bottom: 24px; z-index: 35; display: flex; align-items: center; pointer-events: none; }
+    .jesus-figure-btn {
+      pointer-events: auto; background: transparent; border: none; padding: 0; display: flex; align-items: center; cursor: pointer;
+      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.65)); animation: jesusEdgePeek 3.8s ease-in-out infinite;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+    }
+    .jesus-figure-btn:hover { animation-play-state: paused; transform: translateX(-16px) rotate(-4deg) scale(1.05); }
+    .jesus-speech-bubble {
+      position: relative; background: #ffffff; color: #0f172a; border: 2px solid var(--cor-destaque);
+      border-radius: 16px 16px 4px 16px; padding: 7px 12px; margin-right: -6px; margin-bottom: 26px;
+      box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.55); white-space: nowrap;
+    }
+    .jesus-dismiss-btn {
+      pointer-events: auto; position: absolute; top: -8px; left: -8px; width: 20px; height: 20px;
+      border-radius: 9999px; background: #0f172a; color: #e2e8f0; border: 1px solid rgba(255,255,255,0.25);
+      font-size: 11px; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 2;
+    }
+    .rifa-num-cell, .cal-day-cell { border-radius: 8px; transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease; }
+    .rifa-num-cell:hover, .cal-day-cell:hover { transform: translateY(-2px) scale(1.05); z-index: 2; }
     .sidebar-nav-item {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      width: 100%;
-      padding: 0.625rem 0.85rem;
-      border-radius: 0.5rem;
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: #cbd5e1;
-      text-align: left;
-      border-left: 3px solid transparent;
-      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+      display: flex; align-items: center; gap: 0.65rem; width: 100%; padding: 0.625rem 0.85rem;
+      border-radius: 0.5rem; font-size: 0.8rem; font-weight: 500; color: #cbd5e1; text-align: left;
+      border-left: 3px solid transparent; transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
     .sidebar-nav-item:hover { background: rgba(255, 255, 255, 0.06); color: #ffffff; }
     .sidebar-nav-item.active {
       background: color-mix(in srgb, var(--cor-destaque) 16%, transparent);
-      color: #ffffff;
-      border-left-color: var(--cor-destaque);
-      font-weight: 700;
+      color: #ffffff; border-left-color: var(--cor-destaque); font-weight: 700;
     }
     .escala-light-shell {
       background: linear-gradient(145deg, #f0f9ff 0%, #ffffff 48%, #eef2ff 100%);
-      color: #0f172a;
-      border-radius: 24px;
-      border: 1.5px solid #bae6fd;
-      box-shadow: 0 20px 50px -12px rgba(2, 132, 199, 0.22);
-      padding: 24px;
+      color: #0f172a; border-radius: 24px; border: 1.5px solid #bae6fd;
+      box-shadow: 0 20px 50px -12px rgba(2, 132, 199, 0.22); padding: 24px;
     }
     .escala-light-table-wrap {
-      background: #ffffff;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.08);
+      background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 18px;
+      overflow: hidden; box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.08);
     }
     .escala-dropdown-panel {
-      position: absolute; top: calc(100% + 6px); left: 0; right: 0;
-      background: #0f172a; border: 1px solid #38bdf8; border-radius: 10px;
-      max-height: 190px; overflow-y: auto; z-index: 80;
+      position: absolute; top: calc(100% + 6px); left: 0; right: 0; background: #0f172a;
+      border: 1px solid #38bdf8; border-radius: 10px; max-height: 190px; overflow-y: auto; z-index: 80;
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+    }
+    .escala-dropdown-panel .escala-opt-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 12px; border-bottom: 1px solid rgba(30, 41, 59, 0.9);
+    }
+    .escala-dropdown-panel .escala-opt-select {
+      flex: 1 1 auto; text-align: left; font-size: 12px; color: #f1f5f9; text-transform: capitalize;
+      background: transparent; border: none; padding: 2px 0; cursor: pointer;
+    }
+    .escala-dropdown-panel .escala-opt-del {
+      flex: 0 0 auto; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 6px; background: rgba(127, 29, 29, 0.55); color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.35); font-size: 11px; cursor: pointer;
     }
   </style>
 </head>
@@ -186,7 +164,6 @@
   <div class="ambient-orb bottom-10 right-0" style="animation-delay: -6s;"></div>
 
   <div class="overlay-backdrop min-h-screen flex flex-col flex-1 relative z-10">
-    <!-- CABEÇALHO INSTITUCIONAL -->
     <header id="public-header" class="sticky top-0 z-40 bg-slate-950/92 backdrop-blur-md border-b border-slate-800/90 shadow-lg">
       <div class="w-full px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
@@ -204,19 +181,12 @@
             </div>
           </button>
         </div>
-
         <div class="flex items-center gap-2 shrink-0">
           <div class="hidden sm:flex items-center gap-1.5 mr-1 pr-2 border-r border-slate-800">
-            <a id="header-ig-link" href="#" target="_blank" rel="noopener noreferrer" style="display:none;" title="Instagram" class="w-8 h-8 rounded-full bg-slate-900 border border-slate-700 hover:border-pink-500 hover:bg-pink-500/20 text-slate-300 hover:text-pink-300 flex items-center justify-center transition">
-              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-            </a>
-            <button type="button" onclick="switchPublicTab('facaparte')" title="Contatos / WhatsApp" class="w-8 h-8 rounded-full bg-slate-900 border border-slate-700 hover:border-emerald-500 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300 flex items-center justify-center transition">
-              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-            </button>
+            <a id="header-ig-link" href="#" target="_blank" rel="noopener noreferrer" style="display:none;" title="Instagram" class="w-8 h-8 rounded-full bg-slate-900 border border-slate-700 hover:border-pink-500 text-slate-300 hover:text-pink-300 flex items-center justify-center transition">IG</a>
+            <button type="button" onclick="switchPublicTab('facaparte')" title="Contatos" class="w-8 h-8 rounded-full bg-slate-900 border border-slate-700 hover:border-emerald-500 text-slate-300 hover:text-emerald-300 flex items-center justify-center transition text-xs font-bold">WA</button>
           </div>
-          <button onclick="refreshAllData(true)" title="Atualizar página" class="w-9 h-9 border border-slate-800 hover:border-slate-600 bg-slate-900/80 flex items-center justify-center text-slate-300 hover:text-white shrink-0 transition rounded-lg">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" /></svg>
-          </button>
+          <button onclick="refreshAllData(true)" title="Atualizar página" class="w-9 h-9 border border-slate-800 hover:border-slate-600 bg-slate-900/80 flex items-center justify-center text-slate-300 hover:text-white shrink-0 transition rounded-lg">↻</button>
           <button onclick="handleUserIconClick()" title="Acesso Administrativo" class="w-9 h-9 border border-slate-800 hover:border-destaque bg-slate-900/80 flex items-center justify-center text-slate-300 hover:text-white shrink-0 transition rounded-lg">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg>
           </button>
@@ -224,7 +194,6 @@
       </div>
     </header>
 
-    <!-- PORTAL PÚBLICO -->
     <div id="public-portal-wrap" class="flex-1 flex relative">
       <div id="mobile-sidebar-backdrop" style="display:none;" onclick="closeMobileSidebar()" class="fixed inset-0 bg-black/70 z-40 lg:hidden"></div>
       <aside id="public-sidebar" class="fixed lg:sticky top-0 lg:top-20 left-0 z-50 lg:z-20 h-full lg:h-[calc(100vh-5rem)] w-64 bg-slate-950/95 lg:bg-slate-950/75 backdrop-blur-md border-r border-slate-800/90 flex flex-col justify-between p-4 transform -translate-x-full lg:translate-x-0 transition-transform duration-250 ease-out shrink-0 overflow-y-auto">
@@ -260,47 +229,30 @@
             <h1 id="hero-title" class="text-4xl sm:text-6xl font-extrabold tracking-tight uppercase text-white">SANTUÁRIO DA FÉ</h1>
             <p id="hero-subtitle" class="text-sm sm:text-base text-slate-200/90 mt-4 max-w-xl mx-auto leading-relaxed">Gestão, comunhão e serviço em um só lugar.</p>
           </div>
-
           <div id="public-aviso-wrap" style="display:none;" class="max-w-5xl mx-auto w-full animate-view-in">
             <div onclick="openAvisoModal()" class="card-dark overflow-hidden border border-amber-400/40 shadow-2xl grid md:grid-cols-12 cursor-pointer hover:border-amber-400 transition">
-              <div id="public-aviso-img-col" class="md:col-span-7 bg-slate-950/70">
-                <img id="public-aviso-img" src="" alt="Aviso da Igreja" loading="lazy" decoding="async" class="w-full h-64 sm:h-80 md:h-full max-h-[420px] object-cover" />
-              </div>
+              <div id="public-aviso-img-col" class="md:col-span-7 bg-slate-950/70"><img id="public-aviso-img" src="" alt="Aviso da Igreja" loading="lazy" decoding="async" class="w-full h-64 sm:h-80 md:h-full max-h-[420px] object-cover" /></div>
               <div id="public-aviso-text-col" class="md:col-span-5 p-6 sm:p-8 flex flex-col justify-center gap-3">
-                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-destaque">
-                  <span class="w-2 h-2 rounded-full bg-destaque animate-pulse"></span>Comunicado Importante
-                </span>
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-destaque"><span class="w-2 h-2 rounded-full bg-destaque animate-pulse"></span>Comunicado Importante</span>
                 <h2 id="public-aviso-title" class="text-xl sm:text-2xl font-extrabold text-white leading-snug"></h2>
                 <p id="public-aviso-text" class="text-sm sm:text-base text-slate-200/95 leading-relaxed whitespace-pre-line"></p>
               </div>
             </div>
           </div>
-
           <div id="sec-historia" class="scroll-anchor max-w-3xl mx-auto w-full">
             <p class="text-xs font-semibold uppercase tracking-[0.18em] text-destaque mb-1">Sobre nós</p>
             <h2 class="text-2xl sm:text-3xl font-bold text-white mb-5">Nossa História & Missão</h2>
-            <div id="church-history-story" class="text-sm sm:text-base text-slate-200/95 leading-relaxed space-y-6">
-              <p>Somos uma comunidade dedicada à adoração, ao serviço ao próximo e ao fortalecimento das famílias através da Palavra.</p>
-            </div>
+            <div id="church-history-story" class="text-sm sm:text-base text-slate-200/95 leading-relaxed space-y-6"></div>
             <div id="sec-localizacao" class="scroll-anchor">
               <div id="church-location-box" style="display:none;" class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <p class="text-xs font-semibold uppercase tracking-wider text-destaque">Nossa Localização</p>
-                  <p id="church-address-label" class="text-sm sm:text-base text-slate-100 mt-1"></p>
-                </div>
-                <a id="church-maps-link" href="#" target="_blank" rel="noopener noreferrer" style="display:none;" class="btn-dynamic px-5 py-2.5 bg-destaque text-slate-950 text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 shrink-0">
-                  <span>Abrir no Google Maps</span><span>↗</span>
-                </a>
+                <div><p class="text-xs font-semibold uppercase tracking-wider text-destaque">Nossa Localização</p><p id="church-address-label" class="text-sm sm:text-base text-slate-100 mt-1"></p></div>
+                <a id="church-maps-link" href="#" target="_blank" rel="noopener noreferrer" style="display:none;" class="btn-dynamic px-5 py-2.5 bg-destaque text-slate-950 text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 shrink-0"><span>Abrir no Google Maps</span><span>↗</span></a>
               </div>
             </div>
           </div>
-
           <div id="sec-destaques" class="scroll-anchor max-w-6xl mx-auto w-full py-4">
             <div class="flex items-center justify-between mb-5">
-              <div>
-                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-destaque">Registros & Acontecimentos</p>
-                <h3 class="text-xl sm:text-2xl font-bold text-white">Destaques & Cultos</h3>
-              </div>
+              <div><p class="text-xs font-semibold uppercase tracking-[0.18em] text-destaque">Registros & Acontecimentos</p><h3 class="text-xl sm:text-2xl font-bold text-white">Destaques & Cultos</h3></div>
               <div class="flex items-center gap-2">
                 <button onclick="moveCarousel(-1)" class="btn-dynamic w-9 h-9 border border-white/15 hover:border-white bg-slate-900/60 text-white text-base flex items-center justify-center">‹</button>
                 <button onclick="moveCarousel(1)" class="btn-dynamic w-9 h-9 border border-white/15 hover:border-white bg-slate-900/60 text-white text-base flex items-center justify-center">›</button>
@@ -313,15 +265,10 @@
           </div>
         </section>
 
-        <!-- ESCALAS -->
         <section id="view-escala" style="display:none;" class="flex flex-col gap-6 max-w-5xl mx-auto w-full">
           <div class="escala-light-shell flex flex-col gap-6">
             <div class="rounded-2xl bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 text-white p-6 sm:p-8 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-sky-100 mb-1">Programação Oficial</p>
-                <h2 id="escala-public-title" class="text-2xl sm:text-4xl font-extrabold uppercase tracking-tight text-white">ESCALAS</h2>
-                <p id="escala-public-subtitle" class="text-xs sm:text-sm text-sky-100 mt-1">Escala de serviço do ministério de dança.</p>
-              </div>
+              <div><p class="text-[11px] font-bold uppercase tracking-[0.2em] text-sky-100 mb-1">Programação Oficial</p><h2 id="escala-public-title" class="text-2xl sm:text-4xl font-extrabold uppercase tracking-tight text-white">ESCALAS</h2><p id="escala-public-subtitle" class="text-xs sm:text-sm text-sky-100 mt-1">Escala de serviço do ministério de dança.</p></div>
               <a href="https://santuario2026.github.io/escalas/" target="_blank" rel="noopener noreferrer" class="btn-dynamic inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white text-sky-700 hover:bg-sky-50 text-xs font-extrabold uppercase tracking-wider shrink-0 shadow">Abrir Site da Escala ↗</a>
             </div>
             <div class="flex flex-wrap justify-center gap-2">
@@ -335,10 +282,10 @@
               <button onclick="changeMonth(1)" class="px-3.5 py-2 bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-bold text-sky-700 rounded-xl transition">Próximo Mês →</button>
             </div>
             <div class="escala-light-table-wrap"><div class="overflow-x-auto"><table class="w-full text-left border-collapse"><thead id="escala-table-head"></thead><tbody id="escala-table-body" class="divide-y divide-slate-200 text-xs sm:text-sm text-slate-800"></tbody></table></div></div>
+            <div id="escala-danca-aviso" class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 text-center shadow-sm"><p class="text-xs sm:text-sm font-semibold text-amber-900 uppercase leading-relaxed"><strong class="text-amber-700 font-extrabold">ATENÇÃO:</strong> ESTAR OBRIGATORIAMENTE DE LEGGING E COLLANT! CHEGAR COM 15 MIN DE ANTECEDÊNCIA E, NA SEMANA QUE FOR DANÇAR, TIRAR UM TEMPO PARA OUVIR OS LOUVORES E SE CONECTAR COM DEUS.</p></div>
           </div>
         </section>
 
-        <!-- RIFAS -->
         <section id="view-rifas" style="display:none;" class="flex flex-col gap-6 max-w-5xl mx-auto">
           <div id="rifas-tabs" class="flex gap-2 overflow-x-auto border-b border-slate-800 pb-3"></div>
           <div id="active-rifa-panel" style="display:none;" class="flex flex-col gap-6">
@@ -358,18 +305,18 @@
           <div id="empty-rifas" style="display:none;" class="card-dark p-10 text-center"><p class="font-mono-tech text-xs text-slate-400">// nenhuma rifa ativa no momento</p></div>
         </section>
 
-        <!-- CONTATOS -->
         <section id="view-facaparte" style="display:none;" class="max-w-3xl mx-auto flex flex-col gap-5">
-          <div class="text-center py-2">
-            <h2 class="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-white">CONTATOS</h2>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1.5">Entre em contato com nossos líderes e responsáveis.</p>
+          <div class="text-center py-2"><h2 class="text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-white">CONTATOS</h2><p class="text-xs sm:text-sm text-slate-400 mt-1.5">Entre em contato com nossos líderes e responsáveis.</p></div>
+          <div id="public-instagram-wrap" style="display:none;" class="card-dark p-4 flex items-center justify-between gap-4 border border-pink-500/40">
+            <p class="text-sm font-bold text-white">Instagram da Igreja</p>
+            <a id="public-instagram-link" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 border border-pink-500/60 bg-pink-500/15 text-pink-200 text-xs font-mono-tech font-bold uppercase rounded-lg">Acessar</a>
           </div>
           <div id="public-contatos-list" class="flex flex-col gap-2.5"></div>
+          <div id="public-facaparte-note-wrap" style="display:none;" class="card-dark p-3.5 text-center"><p id="public-facaparte-note" class="text-xs text-slate-300"></p></div>
         </section>
       </main>
     </div>
 
-    <!-- PAINEL ADM -->
     <div id="admin-dashboard-wrap" style="display:none;" class="flex-1 flex flex-col md:flex-row min-h-[calc(100vh-5rem)] bg-slate-950/95">
       <aside class="w-full md:w-64 bg-slate-950 border-b md:border-b-0 md:border-r border-slate-800 p-4 flex flex-col justify-between shrink-0">
         <div>
@@ -379,7 +326,12 @@
             <p id="admin-logged-user" class="font-mono-tech text-[11px] text-emerald-400 mt-1 truncate"></p>
           </div>
           <nav class="flex md:flex-col gap-1 overflow-x-auto text-xs font-medium">
-            <button id="side-btn-layout" onclick="switchAdminSection('layout')" class="flex items-center gap-2.5 px-3.5 py-2.5 border border-sky-400/50 bg-sky-500/10 text-white text-left shrink-0 transition rounded-lg"><span>🖼</span> Logo & Layout</button>
+            <button id="side-btn-destaques" onclick="switchAdminSection('destaques')" class="flex items-center gap-2.5 px-3.5 py-2.5 border border-sky-400/50 bg-sky-500/10 text-white text-left shrink-0 transition rounded-lg"><span>★</span> Destaques & Mídia</button>
+            <button id="side-btn-escala" onclick="switchAdminSection('escala')" class="flex items-center gap-2.5 px-3.5 py-2.5 border border-transparent text-slate-400 hover:text-white text-left shrink-0 transition rounded-lg"><span>📅</span> Escalas</button>
+            <button id="side-btn-rifas" onclick="switchAdminSection('rifas')" class="flex items-center gap-2.5 px-3.5 py-2.5 border border-transparent text-slate-400 hover:text-white text-left shrink-0 transition rounded-lg"><span>🎟</span> Rifas</button>
+            <button id="side-btn-facaparte" onclick="switchAdminSection('facaparte')" class="flex items-center gap-2.5 px-3.5 py-2.5 border border-transparent text-slate-400 hover:text-white text-left shrink-0 transition rounded-lg"><span>👥</span> Contatos</button>
+            <button id="side-btn-layout" onclick="switchAdminSection('layout')" class="flex items-center gap-2.5 px-3.5 py-2.5 border border-transparent text-slate-400 hover:text-white text-left shrink-0 transition rounded-lg"><span>🖼</span> Layout & Aparência</button>
+            <button id="side-btn-ministros" onclick="switchAdminSection('ministros')" class="flex items-center gap-2.5 px-3.5 py-2.5 border border-transparent text-slate-400 hover:text-white text-left shrink-0 transition rounded-lg"><span>🔐</span> Ministros & Acesso</button>
           </nav>
         </div>
         <div class="pt-4 mt-4 border-t border-slate-800 flex md:flex-col gap-2">
@@ -387,10 +339,103 @@
           <button onclick="logoutMinistro()" class="w-full px-3.5 py-2 border border-red-800/70 bg-red-950/40 text-xs font-mono-tech text-red-300 text-left rounded-lg">↪ Sair</button>
         </div>
       </aside>
+
       <div class="flex-1 p-4 sm:p-8 max-w-5xl w-full mx-auto">
-        <section id="admin-sec-layout" class="flex flex-col gap-6">
+        <section id="admin-sec-destaques" class="flex flex-col gap-6">
           <div class="card-dark p-6">
-            <h3 class="text-base font-bold text-white border-b border-slate-800 pb-3 mb-5">Logo da Igreja & Aparência</h3>
+            <h3 class="text-base font-bold text-white border-b border-slate-800 pb-3 mb-5">Destaques & Mídia</h3>
+            <form onsubmit="publishMedia(event)" class="grid md:grid-cols-2 gap-5">
+              <div class="flex flex-col gap-3">
+                <select id="media-type" onchange="toggleMediaInputMode()" class="px-3.5 py-2.5 bg-slate-950 border border-slate-700 text-xs font-mono-tech text-slate-200 rounded-lg">
+                  <option value="foto">Fotografia (Armazenamento ou URL)</option>
+                  <option value="video">Vídeo / Reels do Instagram (Capa + Link)</option>
+                </select>
+                <label id="media-file-wrap" class="flex-1 min-h-[130px] border border-dashed border-slate-600 hover:border-amber-400 bg-slate-950/60 p-4 flex flex-col items-center justify-center text-center cursor-pointer transition rounded-xl">
+                  <span id="media-file-label-text" class="text-xs font-medium text-slate-200">Clique para selecionar até 20 fotos</span>
+                  <input id="media-file" type="file" accept="image/*" multiple onchange="previewMediaFile(event)" class="hidden" />
+                  <div id="media-files-preview" class="mt-3 flex flex-wrap justify-center gap-1.5"></div>
+                </label>
+                <input id="media-url" type="text" placeholder="Ou cole link(s) de foto (separe por vírgula, até 20)..." class="px-3.5 py-2.5 bg-slate-950 border border-slate-700 text-xs text-white rounded-lg" />
+                <div id="media-video-extra" style="display:none;" class="flex flex-col gap-2.5 bg-slate-900/70 border border-pink-500/30 p-3 rounded-lg">
+                  <input id="media-video-link" type="text" placeholder="https://www.instagram.com/reel/..." class="w-full px-3 py-2 bg-slate-950 border border-slate-700 text-xs text-white rounded" />
+                  <input id="media-cover-url" type="text" placeholder="Link da Capa (opcional)" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 text-xs text-white rounded" />
+                </div>
+              </div>
+              <div class="flex flex-col justify-between gap-3">
+                <div class="flex flex-col gap-3">
+                  <input id="media-title" type="text" required placeholder="Título" class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 text-xs text-white rounded-lg" />
+                  <textarea id="media-desc" rows="4" placeholder="Descrição" class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 text-xs text-white rounded-lg"></textarea>
+                </div>
+                <button type="submit" class="btn-dynamic self-end px-6 py-2.5 bg-destaque text-slate-950 text-xs font-bold uppercase tracking-wider">Publicar Destaque</button>
+              </div>
+            </form>
+          </div>
+          <div class="card-dark p-6"><h3 class="text-base font-bold text-white border-b border-slate-800 pb-3 mb-4">Destaques Publicados</h3><div id="admin-media-list" class="flex flex-col divide-y divide-slate-800"></div></div>
+        </section>
+
+        <section id="admin-sec-escala" style="display:none;" class="flex flex-col gap-6">
+          <div class="card-dark p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4 mb-4">
+              <div><h3 id="admin-escala-title" class="text-base font-bold text-white">Gerenciar Escalas — Dança</h3><p id="admin-escala-sub" class="text-xs text-slate-400 mt-0.5"></p></div>
+              <div class="flex items-center gap-2">
+                <button onclick="changeMonth(-1)" class="px-3 py-1.5 border border-slate-700 text-xs font-mono-tech text-slate-200 rounded-lg">←</button>
+                <span id="admin-month-label" class="text-xs font-mono-tech font-bold capitalize text-white px-2">Mês / Ano</span>
+                <button onclick="changeMonth(1)" class="px-3 py-1.5 border border-slate-700 text-xs font-mono-tech text-slate-200 rounded-lg">→</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 mb-5">
+              <button id="adm-min-btn-danca" onclick="switchEscalaMinisterio('danca')" class="px-4 py-2 text-xs font-mono-tech font-bold uppercase border border-sky-400 bg-sky-500/15 text-white rounded-lg">Dança</button>
+              <button id="adm-min-btn-diaconato" onclick="switchEscalaMinisterio('diaconato')" class="px-4 py-2 text-xs font-mono-tech font-bold uppercase border border-slate-700 bg-slate-950 text-slate-400 rounded-lg">Diaconato</button>
+              <button id="adm-min-btn-salinha" onclick="switchEscalaMinisterio('salinha')" class="px-4 py-2 text-xs font-mono-tech font-bold uppercase border border-slate-700 bg-slate-950 text-slate-400 rounded-lg">Salinha</button>
+            </div>
+            <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-mono-tech text-slate-400 mb-2"><div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div></div>
+            <div id="admin-calendar-grid" class="grid grid-cols-7 gap-1.5"></div>
+          </div>
+        </section>
+
+        <section id="admin-sec-rifas" style="display:none;" class="flex flex-col gap-6">
+          <div class="card-dark p-6 flex flex-wrap items-center justify-between gap-3">
+            <div id="admin-rifas-tabs" class="flex gap-2 overflow-x-auto"></div>
+            <div class="flex gap-2">
+              <button onclick="openNewRifaModal()" class="px-3.5 py-2 bg-destaque text-slate-950 text-xs font-bold rounded-lg">+ Nova Rifa</button>
+              <button onclick="openInadimplentesModal()" class="px-3.5 py-2 border border-amber-500/50 text-amber-300 text-xs font-mono-tech rounded-lg">Financeiro</button>
+            </div>
+          </div>
+          <div id="admin-rifa-panel" style="display:none;" class="card-dark p-6 flex flex-col gap-5">
+            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-800 pb-4">
+              <div><h3 id="admin-rifa-title" class="text-lg font-bold text-white">Rifa</h3><p id="admin-rifa-meta" class="text-xs font-mono-tech text-slate-400 mt-1"></p></div>
+              <button onclick="deleteCurrentRifa()" class="px-3 py-1.5 border border-red-600/60 text-red-300 text-xs font-mono-tech rounded-lg">Excluir Rifa</button>
+            </div>
+            <div id="admin-numbers-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5"></div>
+          </div>
+        </section>
+
+        <section id="admin-sec-facaparte" style="display:none;" class="flex flex-col gap-6">
+          <div class="card-dark p-6">
+            <h3 class="text-base font-bold text-white border-b border-slate-800 pb-3 mb-4">Contatos</h3>
+            <form onsubmit="addContato(event)" class="grid sm:grid-cols-3 gap-3 mb-5">
+              <input id="new-contato-nome" type="text" required placeholder="Nome" class="px-3.5 py-2.5 bg-slate-950 border border-slate-700 text-xs text-white rounded-lg" />
+              <input id="new-contato-whats" type="text" required placeholder="WhatsApp" class="px-3.5 py-2.5 bg-slate-950 border border-slate-700 text-xs text-white rounded-lg" />
+              <button type="submit" class="py-2.5 bg-destaque text-slate-950 text-xs font-bold uppercase rounded-lg">Adicionar</button>
+            </form>
+            <div id="admin-contatos-list" class="flex flex-col gap-2"></div>
+          </div>
+          <div class="card-dark p-6">
+            <h3 class="text-base font-bold text-white border-b border-slate-800 pb-3 mb-4">Instagram & Recado</h3>
+            <form onsubmit="saveInstagramLink(event)" class="flex gap-3 mb-3">
+              <input id="cfg-instagram-url" type="text" placeholder="URL ou @instagram" class="flex-1 px-3.5 py-2.5 bg-slate-950 border border-slate-700 text-xs text-white rounded-lg" />
+              <button type="submit" class="px-5 py-2.5 bg-destaque text-slate-950 text-xs font-bold uppercase rounded-lg">Salvar</button>
+            </form>
+            <form onsubmit="saveFacaParteNote(event)" class="flex flex-col gap-3">
+              <textarea id="cfg-facaparte-note" rows="2" class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 text-xs text-white rounded-lg"></textarea>
+              <button type="submit" class="self-end px-5 py-2 bg-white text-slate-950 text-xs font-bold rounded-lg">Salvar Recado</button>
+            </form>
+          </div>
+        </section>
+
+        <section id="admin-sec-layout" style="display:none;" class="flex flex-col gap-6">
+          <div class="card-dark p-6">
+            <h3 class="text-base font-bold text-white border-b border-slate-800 pb-3 mb-5">Logo, Fundo, Paleta & Textos</h3>
             <form onsubmit="saveSiteLayout(event)" class="grid sm:grid-cols-2 gap-4">
               <div class="sm:col-span-2 bg-slate-950/70 border border-dashed border-amber-500/50 p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="flex items-center gap-4 min-w-0">
@@ -406,20 +451,73 @@
                 </div>
                 <button type="button" id="btn-clear-logo" style="display:none;" onclick="clearChurchLogo()" class="px-3 py-1.5 border border-red-700/70 text-red-300 text-xs font-mono-tech rounded-lg shrink-0">Remover Logo</button>
               </div>
-              <button type="submit" class="btn-dynamic sm:col-span-2 py-3 bg-destaque text-slate-950 text-xs font-bold uppercase tracking-wider">Salvar Logo e Layout</button>
+              <div class="sm:col-span-2 bg-slate-950/70 border border-dashed border-slate-700 p-4 rounded-xl">
+                <label class="block text-xs font-bold text-white mb-1">Foto de Fundo</label>
+                <input id="cfg-bg-file" type="file" accept="image/*" onchange="handleBgUploadAndPalette(event)" class="w-full text-xs text-slate-300" />
+              </div>
+              <div><label class="block text-xs text-slate-400 mb-1">Cor Base</label><input id="cfg-color-primary" type="color" value="#10192d" class="w-full h-10 bg-slate-950 border border-slate-700 rounded" /></div>
+              <div><label class="block text-xs text-slate-400 mb-1">Cor Destaque</label><input id="cfg-color-accent" type="color" value="#f59e0b" class="w-full h-10 bg-slate-950 border border-slate-700 rounded" /></div>
+              <div><label class="block text-xs text-slate-400 mb-1">Nome da Igreja</label><input id="cfg-church-name" type="text" class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 text-xs text-white rounded-lg" /></div>
+              <div><label class="block text-xs text-slate-400 mb-1">Subtítulo</label><input id="cfg-church-sub" type="text" class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 text-xs text-white rounded-lg" /></div>
+              <div class="sm:col-span-2"><label class="block text-xs text-slate-400 mb-1">Nossa História</label><textarea id="cfg-church-history" rows="3" class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 text-xs text-white rounded-lg"></textarea></div>
+              <div><label class="block text-xs text-slate-400 mb-1">Endereço</label><input id="cfg-church-address" type="text" class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 text-xs text-white rounded-lg" /></div>
+              <div><label class="block text-xs text-slate-400 mb-1">Link Google Maps</label><input id="cfg-church-maps" type="text" class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 text-xs text-white rounded-lg" /></div>
+              <button type="submit" class="btn-dynamic sm:col-span-2 py-3 bg-destaque text-slate-950 text-xs font-bold uppercase tracking-wider">Salvar Layout</button>
             </form>
           </div>
+          <div class="card-dark p-6">
+            <h3 class="text-base font-bold text-white border-b border-slate-800 pb-3 mb-4">Comunicado Principal</h3>
+            <form onsubmit="saveMainAviso(event)" class="grid md:grid-cols-2 gap-4">
+              <div class="flex flex-col gap-2">
+                <input id="cfg-aviso-file" type="file" accept="image/*" onchange="handleAvisoPhotoUpload(event)" class="w-full text-xs text-slate-300" />
+                <input id="cfg-aviso-url" type="text" placeholder="Ou URL da foto..." class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 text-xs text-white rounded-lg" />
+                <img id="cfg-aviso-prev" src="" style="display:none;" class="h-32 w-full object-cover rounded-xl" />
+              </div>
+              <div class="flex flex-col gap-2">
+                <input id="cfg-aviso-title" type="text" placeholder="Título do comunicado" class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 text-xs text-white rounded-lg" />
+                <textarea id="cfg-aviso-text" rows="4" placeholder="Texto do comunicado" class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 text-xs text-white rounded-lg"></textarea>
+                <div class="flex gap-2 justify-end">
+                  <button type="button" id="btn-clear-aviso" style="display:none;" onclick="clearMainAviso()" class="px-4 py-2 border border-red-700 text-red-300 text-xs rounded-lg">Remover</button>
+                  <button type="submit" class="px-5 py-2 bg-destaque text-slate-950 text-xs font-bold rounded-lg">Publicar</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section id="admin-sec-ministros" style="display:none;" class="flex flex-col gap-6">
+          <div class="card-dark p-6"><h3 class="text-base font-bold text-white border-b border-slate-800 pb-3 mb-4">Histórico</h3><div id="audit-logs-list" class="flex flex-col gap-2 max-h-60 overflow-y-auto"></div></div>
         </section>
       </div>
     </div>
 
-    <!-- MODAL LOGIN -->
+    <!-- MODAIS -->
+    <div id="modal-aviso-popup" style="display:none;" onclick="if(event.target===this) closeAvisoModal()" class="fixed inset-0 z-[60] bg-black/85 flex items-center justify-center p-4">
+      <div class="bg-slate-950 border border-amber-400/50 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl flex flex-col relative">
+        <button onclick="closeAvisoModal()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-slate-900 text-white text-sm">✕</button>
+        <img id="aviso-popup-img" src="" style="display:none;" class="w-full max-h-[55vh] object-contain bg-black" />
+        <div class="p-6 flex flex-col gap-2"><h3 id="aviso-popup-title" class="text-xl font-extrabold text-white"></h3><p id="aviso-popup-text" class="text-sm text-slate-200 whitespace-pre-line"></p></div>
+      </div>
+    </div>
+
+    <div id="modal-destaque-viewer" style="display:none;" onclick="if(event.target===this) closeDestaqueViewer()" class="fixed inset-0 z-[60] bg-black/90 flex items-center justify-center p-4">
+      <div class="bg-slate-950 border border-slate-800 rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl flex flex-col">
+        <div class="flex items-center justify-between px-4 py-3 border-b border-slate-800">
+          <h3 id="dv-title" class="text-sm font-bold text-white truncate"></h3>
+          <button onclick="closeDestaqueViewer()" class="w-8 h-8 border border-slate-700 text-slate-300 rounded-lg text-xs">✕</button>
+        </div>
+        <div class="relative bg-black flex items-center justify-center min-h-[260px]">
+          <button id="dv-prev-btn" onclick="stepDestaqueViewer(-1)" class="absolute left-3 w-10 h-10 rounded-full bg-slate-950/80 text-white text-xl">‹</button>
+          <img id="dv-img" src="" class="max-h-[65vh] max-w-full object-contain" />
+          <button id="dv-next-btn" onclick="stepDestaqueViewer(1)" class="absolute right-3 w-10 h-10 rounded-full bg-slate-950/80 text-white text-xl">›</button>
+        </div>
+        <div class="p-5"><p id="dv-desc" class="text-sm text-slate-200 whitespace-pre-line"></p></div>
+      </div>
+    </div>
+
     <div id="modal-login" style="display:none;" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
       <form onsubmit="submitMinistroLogin(event)" class="bg-slate-950 w-full max-w-sm border border-slate-800 rounded-xl p-7 shadow-2xl flex flex-col gap-4">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-          <h3 class="font-mono-tech text-sm font-bold text-white">Acesso Restrito</h3>
-          <button type="button" onclick="closeLoginModal()" class="w-7 h-7 border border-slate-800 text-slate-400 text-xs rounded">✕</button>
-        </div>
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3"><h3 class="font-mono-tech text-sm font-bold text-white">Acesso Restrito</h3><button type="button" onclick="closeLoginModal()" class="w-7 h-7 border border-slate-800 text-slate-400 text-xs rounded">✕</button></div>
         <input id="login-user" type="text" required placeholder="admin" class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 text-xs text-white rounded-lg" />
         <input id="login-pass" type="password" required placeholder="••••" class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 text-xs text-white rounded-lg" />
         <p id="login-error-detail" style="display:none;" class="text-xs font-mono-tech text-red-300 bg-red-950/60 border border-red-800 p-2.5 rounded"></p>
@@ -427,137 +525,409 @@
       </form>
     </div>
 
+    <div id="modal-escala-day" style="display:none;" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+      <form onsubmit="saveEscalaDay(event)" class="bg-slate-950 w-full max-w-md border border-slate-800 rounded-xl p-6 shadow-2xl flex flex-col gap-3">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2"><h3 id="escala-modal-title" class="text-sm font-bold text-white">Dia</h3><button type="button" onclick="closeEscalaModal()" class="text-slate-400">✕</button></div>
+        <input id="inp-escala-novo-ministro" type="text" placeholder="Escalados (ex: João, Maria)" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 text-xs text-white rounded-lg" />
+        <input id="inp-escala-vestes" type="text" placeholder="Veste do dia" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 text-xs text-white rounded-lg" />
+        <input id="inp-escala-obs" type="text" placeholder="Observação" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 text-xs text-white rounded-lg" />
+        <div class="flex justify-between pt-2">
+          <button type="button" onclick="deleteEscalaDay()" class="px-3 py-2 border border-red-700 text-red-300 text-xs rounded-lg">Limpar</button>
+          <button type="submit" class="px-5 py-2 bg-destaque text-slate-950 text-xs font-bold rounded-lg">Guardar</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="modal-new-rifa" style="display:none;" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+      <form onsubmit="submitNewRifa(event)" class="bg-slate-950 w-full max-w-md border border-slate-800 rounded-xl p-6 shadow-2xl flex flex-col gap-3">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2"><h3 class="text-sm font-bold text-white">Nova Rifa</h3><button type="button" onclick="closeNewRifaModal()" class="text-slate-400">✕</button></div>
+        <input id="new-rifa-name" type="text" required placeholder="Nome da Rifa" class="px-3 py-2 bg-slate-900 border border-slate-700 text-xs text-white rounded-lg" />
+        <textarea id="new-rifa-causa" rows="2" required placeholder="Causa" class="px-3 py-2 bg-slate-900 border border-slate-700 text-xs text-white rounded-lg"></textarea>
+        <input id="new-rifa-foto" type="text" placeholder="URL da foto (opcional)" class="px-3 py-2 bg-slate-900 border border-slate-700 text-xs text-white rounded-lg" />
+        <div class="grid grid-cols-2 gap-2">
+          <input id="new-rifa-price" type="number" step="0.01" value="10.00" required class="px-3 py-2 bg-slate-900 border border-slate-700 text-xs text-white rounded-lg" />
+          <input id="new-rifa-qty" type="number" value="50" required class="px-3 py-2 bg-slate-900 border border-slate-700 text-xs text-white rounded-lg" />
+        </div>
+        <button type="submit" class="py-2.5 bg-destaque text-slate-950 text-xs font-bold rounded-lg">Criar</button>
+      </form>
+    </div>
+
+    <div id="modal-num" style="display:none;" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+      <div class="bg-slate-950 w-full max-w-sm border border-slate-800 rounded-xl p-6 shadow-2xl flex flex-col gap-3">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2"><span id="m-num-badge" class="text-sm font-bold text-white">01</span><button onclick="closeNumModal()" class="text-slate-400">✕</button></div>
+        <input id="m-buyer-input" type="text" placeholder="Nome do comprador" class="px-3 py-2 bg-slate-900 border border-slate-700 text-xs text-white rounded-lg" />
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="saveNumber(false)" class="py-2 bg-amber-600 text-white text-xs font-bold rounded-lg">Não Pago</button>
+          <button onclick="saveNumber(true)" class="py-2 bg-emerald-700 text-white text-xs font-bold rounded-lg">Pago</button>
+        </div>
+        <button id="m-btn-free" style="display:none;" onclick="clearNumber()" class="py-2 border border-red-700 text-red-300 text-xs rounded-lg">Liberar Número</button>
+      </div>
+    </div>
+
+    <div id="modal-financeiro" style="display:none;" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+      <div class="bg-slate-950 w-full max-w-lg border border-slate-800 rounded-xl p-6 shadow-2xl max-h-[85vh] flex flex-col gap-3">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2"><h3 class="text-sm font-bold text-white">Financeiro</h3><button onclick="closeInadimplentesModal()" class="text-slate-400">✕</button></div>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="bg-emerald-950/60 p-3 rounded">Arrecadado: <strong id="fin-arrecadado">R$ 0,00</strong></div>
+          <div class="bg-amber-950/60 p-3 rounded">Pendente: <strong id="fin-pendente">R$ 0,00</strong></div>
+        </div>
+        <input id="fin-search-input" type="text" oninput="renderFinanceiroList()" placeholder="Buscar..." class="px-3 py-2 bg-slate-900 border border-slate-700 text-xs text-white rounded-lg" />
+        <div id="fin-list" class="flex-1 overflow-y-auto flex flex-col gap-2"></div>
+      </div>
+    </div>
+
     <footer class="border-t border-white/10 py-6 px-4 sm:px-8 text-center text-xs text-slate-400">
       <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
         <span id="footer-church-name" class="font-semibold text-slate-200">Santuário da Fé</span>
+        <span id="footer-church-address"></span>
         <span>Todos os direitos reservados</span>
       </div>
     </footer>
   </div>
-
   <script>
     const SUPABASE_URL = "https://lzszxolmrhqibobrsjmq.supabase.co";
     const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx6c3p4b2xtcmhxaWJvYnJzam1xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0OTQ2MDcsImV4cCI6MjExMjA3MDYwN30.5XRc-82UFr92hK8BeNuvYmZn_AxaEfsANi3lrLPJGTU";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    let currentMinistro = null;
-    let currentPublicTab = "inicio";
-    let siteConfig = {};
-    let uploadedLogoDataUrl = "";
+    let currentMinistro = null, currentPublicTab = "inicio", currentAdminSec = "destaques";
+    let currentViewDate = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+    let currentEscalaMinisterio = "danca", selectedEscalaIso = null;
+    let siteConfig = {}, mediaList = [], carouselIndex = 0, carouselAutoTimer = null;
+    let escalaMap = { danca: {}, diaconato: {}, salinha: {} };
+    let rifas = [], rifaNumeros = [], activeRifaId = null, selectedNum = null;
+    let contatosList = [], auditLogs = [];
+    let uploadedMediaDataUrls = [], uploadedBgDataUrl = "", uploadedLogoDataUrl = "", uploadedAvisoPhoto = "";
+    let viewingDestaqueUrls = [], viewingDestaqueIdx = 0;
 
-    function showEl(id, visible, displayType = "block") {
-      const el = document.getElementById(id);
-      if (el) el.style.display = visible ? displayType : "none";
-    }
+    function showEl(id, visible, displayType = "block") { const el = document.getElementById(id); if (el) el.style.display = visible ? displayType : "none"; }
     function isAuthenticated() { return Boolean(currentMinistro && currentMinistro.id && currentMinistro.usuario); }
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg; el.style.display = "block";
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 3000);
+    function showToast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.style.display = "block"; clearTimeout(window._t); window._t = setTimeout(() => el.style.display = "none", 3000); }
+    function formatBRL(v) { return Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
+
+    function toggleMobileSidebar() { const s = document.getElementById("public-sidebar"), b = document.getElementById("mobile-sidebar-backdrop"); const open = !s.classList.contains("-translate-x-full"); s.classList.toggle("-translate-x-full", open); b.style.display = open ? "none" : "block"; }
+    function closeMobileSidebar() { document.getElementById("public-sidebar").classList.add("-translate-x-full"); document.getElementById("mobile-sidebar-backdrop").style.display = "none"; }
+    function setActiveSidebarItem(id) { ["pub-nav-inicio","pub-nav-historia","pub-nav-localizacao","pub-nav-destaques","pub-tab-escala","pub-tab-rifas","pub-tab-facaparte"].forEach(k => { const e = document.getElementById(k); if (e) e.classList.toggle("active", k === id); }); }
+    function jumpToSection(sec) {
+      closeMobileSidebar(); switchPublicTab("inicio", false);
+      if (sec === "inicio") { window.scrollTo({ top: 0, behavior: "smooth" }); setActiveSidebarItem("pub-nav-inicio"); return; }
+      setTimeout(() => { const t = document.getElementById(sec); if (t) t.scrollIntoView({ behavior: "smooth" }); }, 60);
+      setActiveSidebarItem(sec === "sec-historia" ? "pub-nav-historia" : sec === "sec-localizacao" ? "pub-nav-localizacao" : "pub-nav-destaques");
     }
-    function toggleMobileSidebar() {
-      const sbEl = document.getElementById("public-sidebar");
-      const backdrop = document.getElementById("mobile-sidebar-backdrop");
-      const isOpen = !sbEl.classList.contains("-translate-x-full");
-      if (isOpen) closeMobileSidebar();
-      else { sbEl.classList.remove("-translate-x-full"); backdrop.style.display = "block"; }
+    function switchPublicTab(tab, upd = true) {
+      currentPublicTab = tab; closeMobileSidebar(); showEl("admin-dashboard-wrap", false); showEl("public-portal-wrap", true, "flex");
+      ["inicio","escala","rifas","facaparte"].forEach(t => { const v = document.getElementById("view-" + t); if (v) v.style.display = t === tab ? "flex" : "none"; });
+      if (upd) setActiveSidebarItem(tab === "inicio" ? "pub-nav-inicio" : "pub-tab-" + tab);
     }
-    function closeMobileSidebar() {
-      const sbEl = document.getElementById("public-sidebar");
-      const backdrop = document.getElementById("mobile-sidebar-backdrop");
-      if (sbEl) sbEl.classList.add("-translate-x-full");
-      if (backdrop) backdrop.style.display = "none";
-    }
-    function setActiveSidebarItem(activeId) {
-      ["pub-nav-inicio", "pub-nav-historia", "pub-nav-localizacao", "pub-nav-destaques", "pub-tab-escala", "pub-tab-rifas", "pub-tab-facaparte"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.classList.toggle("active", id === activeId);
-      });
-    }
-    function jumpToSection(sectionId) {
-      closeMobileSidebar();
-      switchPublicTab("inicio", false);
-      if (sectionId === "inicio") { window.scrollTo({ top: 0, behavior: "smooth" }); setActiveSidebarItem("pub-nav-inicio"); return; }
-      setTimeout(() => {
-        const target = document.getElementById(sectionId);
-        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 60);
-      if (sectionId === "sec-historia") setActiveSidebarItem("pub-nav-historia");
-      else if (sectionId === "sec-localizacao") setActiveSidebarItem("pub-nav-localizacao");
-      else if (sectionId === "sec-destaques") setActiveSidebarItem("pub-nav-destaques");
-    }
-    function switchPublicTab(tab, updateSidebar = true) {
-      currentPublicTab = tab;
-      closeMobileSidebar();
-      showEl("admin-dashboard-wrap", false);
-      showEl("public-portal-wrap", true, "flex");
-      ["inicio", "escala", "rifas", "facaparte"].forEach(t => {
-        const view = document.getElementById(`view-${t}`);
-        if (view) view.style.display = (t === tab) ? "flex" : "none";
-      });
-      if (updateSidebar) {
-        if (tab === "inicio") setActiveSidebarItem("pub-nav-inicio");
-        else setActiveSidebarItem(`pub-tab-${tab}`);
-      }
-    }
-    function handleUserIconClick() {
-      if (isAuthenticated()) { showEl("public-portal-wrap", false); showEl("admin-dashboard-wrap", true, "flex"); }
-      else { showEl("modal-login", true, "flex"); }
-    }
+    function handleUserIconClick() { if (isAuthenticated()) openAdminDashboard(); else showEl("modal-login", true, "flex"); }
     function closeLoginModal() { showEl("modal-login", false); }
     function exitAdminToPublic() { switchPublicTab(currentPublicTab); }
     function logoutMinistro() { currentMinistro = null; localStorage.removeItem("igreja_ministro_session"); switchPublicTab("inicio"); }
+    function switchAdminSection(sec) {
+      currentAdminSec = sec;
+      ["destaques","escala","rifas","facaparte","layout","ministros"].forEach(s => {
+        const p = document.getElementById("admin-sec-" + s), b = document.getElementById("side-btn-" + s);
+        if (p) p.style.display = s === sec ? "flex" : "none";
+        if (b) b.className = s === sec ? "flex items-center gap-2.5 px-3.5 py-2.5 border border-sky-400/50 bg-sky-500/10 text-white text-left shrink-0 rounded-lg" : "flex items-center gap-2.5 px-3.5 py-2.5 border border-transparent text-slate-400 hover:text-white text-left shrink-0 rounded-lg";
+      });
+    }
+    function openAdminDashboard() {
+      showEl("public-portal-wrap", false); showEl("admin-dashboard-wrap", true, "flex");
+      document.getElementById("admin-logged-user").textContent = currentMinistro.nome + " (@" + currentMinistro.usuario + ")";
+      applySiteTheme(); switchAdminSection(currentAdminSec);
+    }
+
     async function submitMinistroLogin(e) {
       e.preventDefault();
-      const usuario = document.getElementById("login-user").value.trim().toLowerCase();
-      const senha = document.getElementById("login-pass").value.trim();
-      const { data, error } = await sb.from("igreja_ministros").select("*").eq("usuario", usuario).eq("senha", senha).maybeSingle();
+      const u = document.getElementById("login-user").value.trim().toLowerCase(), p = document.getElementById("login-pass").value.trim();
+      const { data, error } = await sb.from("igreja_ministros").select("*").eq("usuario", u).eq("senha", p).maybeSingle();
       if (error || !data) { document.getElementById("login-error-detail").textContent = "Usuário ou senha incorretos."; showEl("login-error-detail", true); return; }
-      currentMinistro = data;
-      localStorage.setItem("igreja_ministro_session", JSON.stringify(currentMinistro));
-      closeLoginModal();
-      showEl("public-portal-wrap", false);
-      showEl("admin-dashboard-wrap", true, "flex");
-      document.getElementById("admin-logged-user").textContent = `${currentMinistro.nome} (@${currentMinistro.usuario})`;
+      currentMinistro = data; localStorage.setItem("igreja_ministro_session", JSON.stringify(currentMinistro));
+      closeLoginModal(); await refreshAllData(false); openAdminDashboard();
     }
-    function handleChurchLogoUpload(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        uploadedLogoDataUrl = reader.result;
-        document.getElementById("cfg-logo-prev").src = uploadedLogoDataUrl;
-        document.getElementById("cfg-logo-prev").style.display = "block";
-        document.getElementById("cfg-logo-empty").style.display = "none";
-        document.getElementById("btn-clear-logo").style.display = "inline-block";
-      };
-      reader.readAsDataURL(file);
+
+    async function refreshAllData(feedback = true) {
+      try {
+        const [cfg, med, esc, r, n, con, logs] = await Promise.all([
+          sb.from("igreja_config").select("*"),
+          sb.from("igreja_midias").select("*").order("criado_em", { ascending: false }),
+          sb.from("igreja_escala").select("*"),
+          sb.from("rifas").select("*").order("criado_em", { ascending: false }),
+          sb.from("rifa_numeros").select("*"),
+          sb.from("igreja_contatos").select("*").order("ordem", { ascending: true }),
+          sb.from("igreja_logs").select("*").order("criado_em", { ascending: false }).limit(20)
+        ]);
+        siteConfig = {}; (cfg.data || []).forEach(r => siteConfig[r.chave] = r.valor);
+        mediaList = med.data || [];
+        escalaMap = { danca: {}, diaconato: {}, salinha: {} };
+        (esc.data || []).forEach(row => {
+          let m = (row.ministerio || "danca").toLowerCase(), iso = row.data_iso;
+          if (iso && iso.includes("__")) { const sp = iso.split("__"); m = sp[0].toLowerCase(); iso = sp[1]; }
+          if (!escalaMap[m]) escalaMap[m] = {};
+          escalaMap[m][iso] = row;
+        });
+        rifas = r.data || []; rifaNumeros = n.data || []; contatosList = con.data || []; auditLogs = logs.data || [];
+        applySiteTheme(); renderCarousel(); switchEscalaMinisterio(currentEscalaMinisterio);
+        renderPublicRifas(); renderPublicContatos();
+        if (isAuthenticated()) { renderAdminMediaList(); renderAdminCalendar(); renderAdminRifas(); renderAdminContatos(); renderAdminLogs(); }
+        if (feedback) showToast("Dados sincronizados com o Supabase.");
+      } catch (err) { console.error(err); }
     }
-    function clearChurchLogo() {
-      uploadedLogoDataUrl = "";
-      document.getElementById("cfg-logo-url").value = "";
-      document.getElementById("cfg-logo-prev").style.display = "none";
-      document.getElementById("cfg-logo-empty").style.display = "block";
-      document.getElementById("btn-clear-logo").style.display = "none";
-    }
-    async function saveSiteLayout(e) {
-      e.preventDefault();
-      const logoVal = uploadedLogoDataUrl || document.getElementById("cfg-logo-url").value.trim();
-      await sb.from("igreja_config").upsert([{ chave: "church_logo", valor: logoVal }]);
-      if (logoVal) document.getElementById("header-church-logo").src = logoVal;
-      showToast("Logo salva com sucesso!");
-    }
-    async function refreshAllData() {
-      const { data } = await sb.from("igreja_config").select("*");
-      (data || []).forEach(r => { siteConfig[r.chave] = r.valor; });
-      if (siteConfig.church_logo) document.getElementById("header-church-logo").src = siteConfig.church_logo;
-      if (siteConfig.church_name) {
-        document.getElementById("nav-church-name").textContent = siteConfig.church_name;
-        document.getElementById("hero-title").textContent = siteConfig.church_name;
+
+    function applySiteTheme() {
+      const name = siteConfig.church_name || "SANTUÁRIO DA FÉ";
+      const sub = siteConfig.church_sub || "Gestão, comunhão e serviço em um só lugar.";
+      const hist = siteConfig.church_history || "Somos uma comunidade dedicada à adoração e ao serviço.";
+      const logo = (siteConfig.church_logo || "").trim();
+      document.getElementById("nav-church-name").textContent = name;
+      document.getElementById("hero-title").textContent = name;
+      document.getElementById("hero-subtitle").textContent = sub;
+      document.getElementById("footer-church-name").textContent = name;
+      if (logo) { document.getElementById("header-church-logo").src = logo; document.getElementById("header-church-logo").style.display = "block"; }
+      document.getElementById("church-history-story").innerHTML = hist.split("\n").filter(Boolean).map(p => "<p>" + p + "</p>").join("");
+      const addr = (siteConfig.church_address || "").trim(), maps = (siteConfig.church_maps_url || "").trim();
+      if (addr || maps) {
+        document.getElementById("church-address-label").textContent = addr;
+        const ml = document.getElementById("church-maps-link");
+        if (maps) { ml.href = maps.startsWith("http") ? maps : "https://" + maps; ml.style.display = "inline-flex"; }
+        showEl("church-location-box", true, "flex");
+      }
+      if (siteConfig.bg_url) document.body.style.backgroundImage = 'url("' + siteConfig.bg_url + '")';
+      if (siteConfig.color_primary) document.documentElement.style.setProperty("--cor-primaria", siteConfig.color_primary);
+      if (siteConfig.color_accent) document.documentElement.style.setProperty("--cor-destaque", siteConfig.color_accent);
+      const avisoImg = (siteConfig.aviso_img || "").trim(), avisoTitle = (siteConfig.aviso_title || "").trim(), avisoText = (siteConfig.aviso_text || "").trim();
+      if (avisoImg || avisoTitle || avisoText) {
+        document.getElementById("public-aviso-img").src = avisoImg;
+        document.getElementById("public-aviso-title").textContent = avisoTitle;
+        document.getElementById("public-aviso-text").textContent = avisoText;
+        showEl("public-aviso-wrap", true);
+      }
+      const ig = (siteConfig.instagram_url || "").trim();
+      if (ig) {
+        const href = ig.startsWith("http") ? ig : "https://instagram.com/" + ig.replace(/^@/, "");
+        ["header-ig-link","public-instagram-link"].forEach(id => { const el = document.getElementById(id); if (el) { el.href = href; el.style.display = "flex"; } });
+        showEl("public-instagram-wrap", true, "flex");
+      }
+      if (isAuthenticated()) {
+        document.getElementById("cfg-church-name").value = name;
+        document.getElementById("cfg-church-sub").value = sub;
+        document.getElementById("cfg-church-history").value = hist;
+        document.getElementById("cfg-church-address").value = addr;
+        document.getElementById("cfg-church-maps").value = maps;
+        document.getElementById("cfg-instagram-url").value = ig;
+        document.getElementById("cfg-facaparte-note").value = siteConfig.facaparte_note || "";
+        document.getElementById("cfg-aviso-title").value = avisoTitle;
+        document.getElementById("cfg-aviso-text").value = avisoText;
+        if (logo) { document.getElementById("cfg-logo-prev").src = logo; document.getElementById("cfg-logo-prev").style.display = "block"; document.getElementById("cfg-logo-empty").style.display = "none"; document.getElementById("btn-clear-logo").style.display = "inline-block"; }
       }
     }
-    window.addEventListener("DOMContentLoaded", refreshAllData);
+
+    function fileToDataUrl(file, maxW = 900, q = 0.7) {
+      return new Promise(res => {
+        const r = new FileReader();
+        r.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const s = img.width > maxW ? maxW / img.width : 1;
+            const c = document.createElement("canvas"); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+            res(c.toDataURL("image/jpeg", q));
+          };
+          img.src = r.result;
+        };
+        r.readAsDataURL(file);
+      });
+    }
+
+    function handleChurchLogoUpload(e) { const f = e.target.files[0]; if (!f) return; fileToDataUrl(f, 300, 0.85).then(u => { uploadedLogoDataUrl = u; document.getElementById("cfg-logo-prev").src = u; document.getElementById("cfg-logo-prev").style.display = "block"; document.getElementById("cfg-logo-empty").style.display = "none"; document.getElementById("btn-clear-logo").style.display = "inline-block"; }); }
+    function clearChurchLogo() { uploadedLogoDataUrl = ""; document.getElementById("cfg-logo-url").value = ""; document.getElementById("cfg-logo-prev").style.display = "none"; document.getElementById("cfg-logo-empty").style.display = "block"; document.getElementById("btn-clear-logo").style.display = "none"; }
+    function handleBgUploadAndPalette(e) { const f = e.target.files[0]; if (!f) return; fileToDataUrl(f, 1280, 0.7).then(u => uploadedBgDataUrl = u); }
+    function handleAvisoPhotoUpload(e) { const f = e.target.files[0]; if (!f) return; fileToDataUrl(f, 1000, 0.75).then(u => { uploadedAvisoPhoto = u; document.getElementById("cfg-aviso-prev").src = u; document.getElementById("cfg-aviso-prev").style.display = "block"; }); }
+
+    async function upsertCfg(chave, valor) { await sb.from("igreja_config").upsert([{ chave, valor }], { onConflict: "chave" }); }
+    async function saveSiteLayout(e) {
+      e.preventDefault();
+      const logo = uploadedLogoDataUrl || document.getElementById("cfg-logo-url").value.trim() || siteConfig.church_logo || "";
+      const bg = uploadedBgDataUrl || siteConfig.bg_url || "";
+      await Promise.all([
+        upsertCfg("church_logo", logo),
+        upsertCfg("bg_url", bg),
+        upsertCfg("color_primary", document.getElementById("cfg-color-primary").value),
+        upsertCfg("color_accent", document.getElementById("cfg-color-accent").value),
+        upsertCfg("church_name", document.getElementById("cfg-church-name").value.trim()),
+        upsertCfg("church_sub", document.getElementById("cfg-church-sub").value.trim()),
+        upsertCfg("church_history", document.getElementById("cfg-church-history").value),
+        upsertCfg("church_address", document.getElementById("cfg-church-address").value.trim()),
+        upsertCfg("church_maps_url", document.getElementById("cfg-church-maps").value.trim())
+      ]);
+      await refreshAllData(false); showToast("Layout salvo!");
+    }
+    async function saveMainAviso(e) {
+      e.preventDefault();
+      const img = uploadedAvisoPhoto || document.getElementById("cfg-aviso-url").value.trim() || siteConfig.aviso_img || "";
+      await Promise.all([upsertCfg("aviso_img", img), upsertCfg("aviso_title", document.getElementById("cfg-aviso-title").value.trim()), upsertCfg("aviso_text", document.getElementById("cfg-aviso-text").value.trim())]);
+      await refreshAllData(false); showToast("Comunicado publicado!");
+    }
+    async function clearMainAviso() { await Promise.all([upsertCfg("aviso_img",""), upsertCfg("aviso_title",""), upsertCfg("aviso_text","")]); await refreshAllData(false); }
+    function openAvisoModal() { document.getElementById("aviso-popup-img").src = siteConfig.aviso_img || ""; document.getElementById("aviso-popup-title").textContent = siteConfig.aviso_title || ""; document.getElementById("aviso-popup-text").textContent = siteConfig.aviso_text || ""; showEl("modal-aviso-popup", true, "flex"); }
+    function closeAvisoModal() { showEl("modal-aviso-popup", false); }
+
+    function getItemUrls(item) {
+      if (!item || !item.url) return [];
+      const raw = item.url.trim();
+      if (raw.startsWith("[")) { try { return JSON.parse(raw); } catch(_){} }
+      if (raw.startsWith("{")) { try { const o = JSON.parse(raw); return o.cover ? [o.cover] : []; } catch(_){} }
+      return [raw];
+    }
+    function renderCarousel() {
+      const track = document.getElementById("carousel-track");
+      if (!mediaList.length) { track.innerHTML = '<div class="w-full py-12 text-center text-xs text-slate-400">Nenhum destaque publicado.</div>'; return; }
+      track.innerHTML = mediaList.map(m => {
+        const urls = getItemUrls(m);
+        return '<div class="carousel-slide-item"><article onclick="openDestaqueViewer('' + m.id + '')" class="destaque-card flex flex-col h-full"><div class="destaque-media-wrap"><div class="destaque-slides-rail">' + urls.map(u => '<img src="' + u + '" loading="lazy" />').join("") + '</div></div><div class="p-4 bg-slate-950/55 flex-1"><h4 class="text-base font-bold text-white">' + m.titulo + '</h4><p class="text-xs text-slate-300 mt-1">' + (m.descricao || "") + '</p></div></article></div>';
+      }).join("");
+    }
+    function moveCarousel(d) {
+      const track = document.getElementById("carousel-track"), first = track.querySelector(".carousel-slide-item");
+      if (!first) return;
+      carouselIndex = Math.max(0, (carouselIndex + d) % Math.max(1, mediaList.length));
+      track.style.transform = "translateX(-" + (carouselIndex * (first.getBoundingClientRect().width + 24)) + "px)";
+    }
+    function openDestaqueViewer(id) {
+      const m = mediaList.find(x => String(x.id) === String(id)); if (!m) return;
+      if (m.tipo === "video") { try { const o = JSON.parse(m.url); if (o.link) window.open(o.link, "_blank"); } catch(_){} return; }
+      viewingDestaqueUrls = getItemUrls(m); viewingDestaqueIdx = 0;
+      document.getElementById("dv-title").textContent = m.titulo; document.getElementById("dv-desc").textContent = m.descricao || "";
+      document.getElementById("dv-img").src = viewingDestaqueUrls[0] || ""; showEl("modal-destaque-viewer", true, "flex");
+    }
+    function stepDestaqueViewer(d) { if (!viewingDestaqueUrls.length) return; viewingDestaqueIdx = (viewingDestaqueIdx + d + viewingDestaqueUrls.length) % viewingDestaqueUrls.length; document.getElementById("dv-img").src = viewingDestaqueUrls[viewingDestaqueIdx]; }
+    function closeDestaqueViewer() { showEl("modal-destaque-viewer", false); }
+    function toggleMediaInputMode() { const v = document.getElementById("media-type").value === "video"; showEl("media-video-extra", v, "flex"); showEl("media-url", !v, "block"); }
+    async function previewMediaFile(e) { const files = Array.from(e.target.files || []).slice(0, 20); uploadedMediaDataUrls = []; for (const f of files) uploadedMediaDataUrls.push(await fileToDataUrl(f, 880, 0.65)); document.getElementById("media-files-preview").innerHTML = uploadedMediaDataUrls.slice(0,6).map(u => '<img src="' + u + '" class="w-10 h-10 object-cover rounded" />').join(""); }
+    async function publishMedia(e) {
+      e.preventDefault();
+      const tipo = document.getElementById("media-type").value, titulo = document.getElementById("media-title").value.trim(), descricao = document.getElementById("media-desc").value.trim();
+      let url = tipo === "video" ? JSON.stringify({ link: document.getElementById("media-video-link").value.trim(), cover: uploadedMediaDataUrls[0] || document.getElementById("media-cover-url").value.trim() }) : (uploadedMediaDataUrls.length ? JSON.stringify(uploadedMediaDataUrls) : document.getElementById("media-url").value.trim());
+      await sb.from("igreja_midias").insert([{ tipo, titulo, url, descricao, publicado_por: currentMinistro.nome }]);
+      uploadedMediaDataUrls = []; document.getElementById("media-title").value = ""; document.getElementById("media-desc").value = "";
+      await refreshAllData(false); showToast("Destaque publicado!");
+    }
+    function renderAdminMediaList() {
+      document.getElementById("admin-media-list").innerHTML = mediaList.map(m => '<div class="py-3 flex justify-between items-center"><span class="text-xs font-bold text-white">' + m.titulo + '</span><button onclick="deleteMedia('' + m.id + '')" class="px-3 py-1 border border-red-700 text-red-300 text-xs rounded">Excluir</button></div>').join("");
+    }
+    async function deleteMedia(id) { await sb.from("igreja_midias").delete().eq("id", id); await refreshAllData(false); }
+
+    function switchEscalaMinisterio(min) {
+      currentEscalaMinisterio = min;
+      ["danca","diaconato","salinha"].forEach(m => {
+        const b = document.getElementById("pub-min-btn-" + m); if (b) b.className = m === min ? "px-5 py-2.5 text-xs font-bold uppercase rounded-full bg-sky-600 text-white" : "px-5 py-2.5 text-xs font-bold uppercase rounded-full bg-white text-slate-600 border border-slate-200";
+        const a = document.getElementById("adm-min-btn-" + m); if (a) a.className = m === min ? "px-4 py-2 text-xs font-mono-tech font-bold uppercase border border-sky-400 bg-sky-500/15 text-white rounded-lg" : "px-4 py-2 text-xs font-mono-tech font-bold uppercase border border-slate-700 bg-slate-950 text-slate-400 rounded-lg";
+      });
+      renderPublicEscala(); if (isAuthenticated()) renderAdminCalendar();
+    }
+    function changeMonth(d) { currentViewDate = new Date(currentViewDate.getFullYear(), currentViewDate.getMonth() + d, 1); renderPublicEscala(); if (isAuthenticated()) renderAdminCalendar(); }
+    function toIso(y,m,d) { return y + "-" + String(m+1).padStart(2,"0") + "-" + String(d).padStart(2,"0"); }
+    function renderPublicEscala() {
+      const y = currentViewDate.getFullYear(), m = currentViewDate.getMonth(), map = escalaMap[currentEscalaMinisterio] || {};
+      document.getElementById("month-label").textContent = currentViewDate.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+      const rows = [];
+      for (let d = 1; d <= new Date(y, m + 1, 0).getDate(); d++) { const it = map[toIso(y,m,d)]; if (it && (it.ministros || it.vestes || it.observacao)) rows.push({ d, ...it }); }
+      document.getElementById("escala-table-head").innerHTML = '<tr class="bg-sky-50 border-b border-sky-200 text-xs font-extrabold text-sky-900"><th class="py-3 px-4">Dia</th><th class="py-3 px-4">Escalados</th><th class="py-3 px-4">Veste</th><th class="py-3 px-4">Obs</th></tr>';
+      document.getElementById("escala-table-body").innerHTML = rows.length ? rows.map(r => '<tr><td class="py-3 px-4 font-bold">' + String(r.d).padStart(2,"0") + '</td><td class="py-3 px-4">' + (r.ministros || "—") + '</td><td class="py-3 px-4">' + (r.vestes || "—") + '</td><td class="py-3 px-4">' + (r.observacao || "—") + '</td></tr>').join("") : '<tr><td colspan="4" class="py-8 text-center text-slate-500">Sem escalas neste mês.</td></tr>';
+    }
+    function renderAdminCalendar() {
+      const y = currentViewDate.getFullYear(), m = currentViewDate.getMonth(), map = escalaMap[currentEscalaMinisterio] || {};
+      document.getElementById("admin-month-label").textContent = currentViewDate.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+      const first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
+      let html = Array(first).fill("<div></div>").join("");
+      for (let d = 1; d <= days; d++) {
+        const iso = toIso(y,m,d), it = map[iso];
+        html += '<button onclick="openEscalaModal('' + iso + '')" class="cal-day-cell p-2 border ' + (it ? 'border-sky-400 bg-sky-500/15 text-white' : 'border-slate-800 bg-slate-900/60 text-slate-300') + ' text-xs text-left"><div class="font-bold">' + d + '</div><div class="truncate text-[10px]">' + (it ? (it.ministros || "OK") : "") + '</div></button>';
+      }
+      document.getElementById("admin-calendar-grid").innerHTML = html;
+    }
+    function openEscalaModal(iso) {
+      selectedEscalaIso = iso; const it = (escalaMap[currentEscalaMinisterio] || {})[iso] || {};
+      document.getElementById("escala-modal-title").textContent = iso;
+      document.getElementById("inp-escala-novo-ministro").value = it.ministros || "";
+      document.getElementById("inp-escala-vestes").value = it.vestes || "";
+      document.getElementById("inp-escala-obs").value = it.observacao || "";
+      showEl("modal-escala-day", true, "flex");
+    }
+    function closeEscalaModal() { showEl("modal-escala-day", false); }
+    async function saveEscalaDay(e) {
+      e.preventDefault();
+      await sb.from("igreja_escala").upsert([{ data_iso: selectedEscalaIso, ministerio: currentEscalaMinisterio, ministros: document.getElementById("inp-escala-novo-ministro").value.trim(), vestes: document.getElementById("inp-escala-vestes").value.trim(), observacao: document.getElementById("inp-escala-obs").value.trim(), atualizado_por: currentMinistro.nome }]);
+      closeEscalaModal(); await refreshAllData(false); showToast("Escala salva!");
+    }
+    async function deleteEscalaDay() { await sb.from("igreja_escala").delete().eq("data_iso", selectedEscalaIso).eq("ministerio", currentEscalaMinisterio); closeEscalaModal(); await refreshAllData(false); }
+
+    function renderPublicRifas() {
+      const tabs = document.getElementById("rifas-tabs");
+      if (!rifas.length) { showEl("empty-rifas", true); showEl("active-rifa-panel", false); tabs.innerHTML = ""; return; }
+      showEl("empty-rifas", false); showEl("active-rifa-panel", true);
+      if (!activeRifaId) activeRifaId = rifas[0].id;
+      tabs.innerHTML = rifas.map(r => '<button onclick="activeRifaId='' + r.id + '';renderPublicRifas();" class="px-4 py-2 text-xs font-bold rounded-lg ' + (r.id === activeRifaId ? 'bg-destaque text-slate-950' : 'bg-slate-900 text-slate-300') + '">' + r.nome + '</button>').join("");
+      const r = rifas.find(x => x.id === activeRifaId) || rifas[0];
+      document.getElementById("rifa-title").textContent = r.nome; document.getElementById("rifa-causa-text").textContent = r.causa || "";
+      document.getElementById("rifa-price-tag").textContent = formatBRL(r.valor_numero);
+      const nums = rifaNumeros.filter(n => n.rifa_id === r.id);
+      document.getElementById("rifa-stats-tag").textContent = (r.quantidade_numeros - nums.length) + " / " + r.quantidade_numeros;
+      if (r.foto_url) { document.getElementById("rifa-prize-img").src = r.foto_url; document.getElementById("rifa-prize-img").style.display = "block"; }
+      const taken = new Set(nums.map(n => n.numero));
+      document.getElementById("visitor-numbers-grid").innerHTML = Array.from({ length: r.quantidade_numeros }, (_, i) => i + 1).map(n => '<div class="rifa-num-cell py-2 text-center text-xs font-mono-tech ' + (taken.has(n) ? 'bg-slate-800 text-slate-500' : 'bg-slate-200 text-slate-900 font-bold') + '">' + n + '</div>').join("");
+    }
+    function renderAdminRifas() {
+      const tabs = document.getElementById("admin-rifas-tabs");
+      if (!rifas.length) { showEl("admin-rifa-panel", false); tabs.innerHTML = ""; return; }
+      if (!activeRifaId) activeRifaId = rifas[0].id;
+      tabs.innerHTML = rifas.map(r => '<button onclick="activeRifaId='' + r.id + '';renderAdminRifas();" class="px-3 py-1.5 text-xs font-bold rounded ' + (r.id === activeRifaId ? 'bg-destaque text-slate-950' : 'bg-slate-900 text-slate-300') + '">' + r.nome + '</button>').join("");
+      const r = rifas.find(x => x.id === activeRifaId) || rifas[0]; showEl("admin-rifa-panel", true);
+      document.getElementById("admin-rifa-title").textContent = r.nome;
+      const mapN = {}; rifaNumeros.filter(n => n.rifa_id === r.id).forEach(n => mapN[n.numero] = n);
+      document.getElementById("admin-numbers-grid").innerHTML = Array.from({ length: r.quantidade_numeros }, (_, i) => i + 1).map(n => {
+        const it = mapN[n]; const cls = !it ? "bg-blue-700" : (it.pago ? "bg-emerald-700" : "bg-amber-600");
+        return '<button onclick="openNumModal(' + n + ')" class="rifa-num-cell py-2 text-xs font-mono-tech text-white ' + cls + '">' + n + '</button>';
+      }).join("");
+    }
+    function openNewRifaModal() { showEl("modal-new-rifa", true, "flex"); }
+    function closeNewRifaModal() { showEl("modal-new-rifa", false); }
+    async function submitNewRifa(e) { e.preventDefault(); await sb.from("rifas").insert([{ nome: document.getElementById("new-rifa-name").value.trim(), causa: document.getElementById("new-rifa-causa").value.trim(), foto_url: document.getElementById("new-rifa-foto").value.trim(), valor_numero: parseFloat(document.getElementById("new-rifa-price").value), quantidade_numeros: parseInt(document.getElementById("new-rifa-qty").value, 10) }]); closeNewRifaModal(); await refreshAllData(false); }
+    async function deleteCurrentRifa() { if (!confirm("Excluir rifa?")) return; await sb.from("rifa_numeros").delete().eq("rifa_id", activeRifaId); await sb.from("rifas").delete().eq("id", activeRifaId); activeRifaId = null; await refreshAllData(false); }
+    function openNumModal(n) { selectedNum = n; const it = rifaNumeros.find(x => x.rifa_id === activeRifaId && x.numero === n); document.getElementById("m-num-badge").textContent = n; document.getElementById("m-buyer-input").value = it ? it.comprador : ""; showEl("m-btn-free", Boolean(it)); showEl("modal-num", true, "flex"); }
+    function closeNumModal() { showEl("modal-num", false); }
+    async function saveNumber(pago) { const c = document.getElementById("m-buyer-input").value.trim(); if (!c) return; await sb.from("rifa_numeros").upsert([{ rifa_id: activeRifaId, numero: selectedNum, comprador: c, pago }], { onConflict: "rifa_id,numero" }); closeNumModal(); await refreshAllData(false); }
+    async function clearNumber() { await sb.from("rifa_numeros").delete().eq("rifa_id", activeRifaId).eq("numero", selectedNum); closeNumModal(); await refreshAllData(false); }
+    function openInadimplentesModal() {
+      const r = rifas.find(x => x.id === activeRifaId); const nums = rifaNumeros.filter(n => n.rifa_id === activeRifaId);
+      const pago = nums.filter(n => n.pago).length * (r ? r.valor_numero : 0), pend = nums.filter(n => !n.pago).length * (r ? r.valor_numero : 0);
+      document.getElementById("fin-arrecadado").textContent = formatBRL(pago); document.getElementById("fin-pendente").textContent = formatBRL(pend);
+      renderFinanceiroList(); showEl("modal-financeiro", true, "flex");
+    }
+    function closeInadimplentesModal() { showEl("modal-financeiro", false); }
+    function renderFinanceiroList() {
+      const q = (document.getElementById("fin-search-input").value || "").toLowerCase();
+      const nums = rifaNumeros.filter(n => n.rifa_id === activeRifaId && (!q || (n.comprador || "").toLowerCase().includes(q)));
+      document.getElementById("fin-list").innerHTML = nums.map(n => '<div class="p-2.5 bg-slate-900 rounded flex justify-between text-xs"><span>#' + n.numero + ' — ' + n.comprador + '</span><span class="' + (n.pago ? 'text-emerald-400' : 'text-amber-400') + '">' + (n.pago ? 'Pago' : 'Pendente') + '</span></div>').join("");
+    }
+
+    function renderPublicContatos() {
+      document.getElementById("public-contatos-list").innerHTML = contatosList.map(c => '<div class="card-dark p-4 flex justify-between items-center"><span class="text-sm font-bold text-white">' + c.nome + '</span><a href="https://wa.me/55' + (c.whatsapp || "").replace(/\D/g,"") + '" target="_blank" class="px-3 py-1.5 bg-emerald-600 text-white text-xs font-bold rounded-lg">WhatsApp</a></div>').join("");
+      if (siteConfig.facaparte_note) { document.getElementById("public-facaparte-note").textContent = siteConfig.facaparte_note; showEl("public-facaparte-note-wrap", true); }
+    }
+    function renderAdminContatos() {
+      document.getElementById("admin-contatos-list").innerHTML = contatosList.map(c => '<div class="p-3 bg-slate-900 rounded flex justify-between text-xs"><span>' + c.nome + ' (' + c.whatsapp + ')</span><button onclick="delContato('' + c.id + '')" class="text-red-400">Excluir</button></div>').join("");
+    }
+    async function addContato(e) { e.preventDefault(); await sb.from("igreja_contatos").insert([{ nome: document.getElementById("new-contato-nome").value.trim(), whatsapp: document.getElementById("new-contato-whats").value.trim(), ordem: contatosList.length + 1 }]); document.getElementById("new-contato-nome").value = ""; document.getElementById("new-contato-whats").value = ""; await refreshAllData(false); }
+    async function delContato(id) { await sb.from("igreja_contatos").delete().eq("id", id); await refreshAllData(false); }
+    async function saveInstagramLink(e) { e.preventDefault(); await upsertCfg("instagram_url", document.getElementById("cfg-instagram-url").value.trim()); await refreshAllData(false); showToast("Instagram salvo!"); }
+    async function saveFacaParteNote(e) { e.preventDefault(); await upsertCfg("facaparte_note", document.getElementById("cfg-facaparte-note").value.trim()); await refreshAllData(false); showToast("Recado salvo!"); }
+    function renderAdminLogs() { document.getElementById("audit-logs-list").innerHTML = auditLogs.map(l => '<div class="text-xs text-slate-300 border-b border-slate-800 py-1.5">' + l.ministro_nome + ': ' + l.acao + '</div>').join(""); }
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      const s = localStorage.getItem("igreja_ministro_session");
+      if (s) { try { currentMinistro = JSON.parse(s); } catch(_){} }
+      await refreshAllData(false);
+    });
   </script>
 </body>
 </html>
