@@ -2089,6 +2089,19 @@
       }
     });
 
+    function isDayOnlyObservacao(item, min) {
+      if (!item || !(item.observacao || "").trim()) return false;
+      if (min === "diaconato") {
+        const dObj = item.diaconato || {};
+        return !DIACONATO_ROLES.some(r => (dObj[r.key] || []).length > 0);
+      }
+      if (min === "salinha") return !parseEscalaMinistros(item.ministros).length;
+      return !parseEscalaMinistros(item.ministros).length && !(item.vestes || "").trim();
+    }
+    function renderObservacaoFullRow(r, m, colspan) {
+      const dateBadge = `<span class="inline-block px-2.5 py-1 rounded-lg bg-slate-950/60 border border-white/15 text-sky-300 font-bold whitespace-nowrap mr-3">${String(r.d).padStart(2, "0")}/${String(m + 1).padStart(2, "0")} · <span class="capitalize">${r.wd}</span></span>`;
+      return `<tr class="bg-amber-500/15 hover:bg-amber-500/20 transition"><td colspan="${colspan}" class="py-3.5 px-5 text-amber-100"><div class="flex flex-wrap items-center justify-center gap-2 text-center">${dateBadge}<span class="font-semibold text-xs sm:text-sm">${r.observacao}</span></div></td></tr>`;
+    }
     function renderPublicEscala() {
       const min = currentEscalaMinisterio, mapAtual = escalaMap[min] || {};
       const y = currentViewDate.getFullYear(), m = currentViewDate.getMonth();
@@ -2107,16 +2120,26 @@
       };
       if (min === "diaconato") {
         thead.innerHTML = `<tr class="bg-slate-950/60 border-b border-white/15 text-xs font-extrabold uppercase tracking-wider text-destaque"><th class="py-3.5 px-4">Data</th><th class="py-3.5 px-4">Organização</th><th class="py-3.5 px-4">Recepção</th><th class="py-3.5 px-4">Apoio Frente</th><th class="py-3.5 px-4">Mesa</th><th class="py-3.5 px-4">Observação</th></tr>`;
-        tbody.innerHTML = rows.length ? rows.map((r, i) => { const dObj = r.diaconato || {}; return `<tr class="${i % 2 === 0 ? 'bg-white/[0.03]' : 'bg-white/[0.07]'} hover:bg-white/[0.12] transition"><td class="py-3.5 px-4 font-bold text-white whitespace-nowrap"><span class="inline-block px-2.5 py-1 rounded-lg bg-slate-950/60 border border-white/15 text-sky-300">${String(r.d).padStart(2, "0")}/${String(m + 1).padStart(2, "0")} · <span class="capitalize">${r.wd}</span></span></td><td class="py-3.5 px-4">${chipsHtml(dObj.organizacao)}</td><td class="py-3.5 px-4">${chipsHtml(dObj.recepcao)}</td><td class="py-3.5 px-4">${chipsHtml(dObj.apoio_frente)}</td><td class="py-3.5 px-4">${chipsHtml(dObj.mesa)}</td><td class="py-3.5 px-4 text-slate-300">${r.observacao ? `<span class="inline-block px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-200 border border-amber-400/30 text-xs">${r.observacao}</span>` : "—"}</td></tr>`; }).join("") : `<tr><td colspan="6" class="py-10 text-center text-sm text-slate-300">Nenhuma data escalada no Diaconato neste mês.</td></tr>`;
+        tbody.innerHTML = rows.length ? rows.map((r, i) => {
+          if (isDayOnlyObservacao(r, min)) return renderObservacaoFullRow(r, m, 6);
+          const dObj = r.diaconato || {};
+          return `<tr class="${i % 2 === 0 ? 'bg-white/[0.03]' : 'bg-white/[0.07]'} hover:bg-white/[0.12] transition"><td class="py-3.5 px-4 font-bold text-white whitespace-nowrap"><span class="inline-block px-2.5 py-1 rounded-lg bg-slate-950/60 border border-white/15 text-sky-300">${String(r.d).padStart(2, "0")}/${String(m + 1).padStart(2, "0")} · <span class="capitalize">${r.wd}</span></span></td><td class="py-3.5 px-4">${chipsHtml(dObj.organizacao)}</td><td class="py-3.5 px-4">${chipsHtml(dObj.recepcao)}</td><td class="py-3.5 px-4">${chipsHtml(dObj.apoio_frente)}</td><td class="py-3.5 px-4">${chipsHtml(dObj.mesa)}</td><td class="py-3.5 px-4 text-slate-300">${r.observacao ? `<span class="inline-block px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-200 border border-amber-400/30 text-xs">${r.observacao}</span>` : "—"}</td></tr>`;
+        }).join("") : `<tr><td colspan="6" class="py-10 text-center text-sm text-slate-300">Nenhuma data escalada no Diaconato neste mês.</td></tr>`;
         return;
       }
       if (min === "salinha") {
         thead.innerHTML = `<tr class="bg-slate-950/60 border-b border-white/15 text-xs font-extrabold uppercase tracking-wider text-destaque"><th class="py-3.5 px-5">Data</th><th class="py-3.5 px-5">Escalados</th><th class="py-3.5 px-5">Observação</th></tr>`;
-        tbody.innerHTML = rows.length ? rows.map((r, i) => `<tr class="${i % 2 === 0 ? 'bg-white/[0.03]' : 'bg-white/[0.07]'} hover:bg-white/[0.12] transition"><td class="py-3.5 px-5 font-bold text-white whitespace-nowrap"><span class="inline-block px-2.5 py-1 rounded-lg bg-slate-950/60 border border-white/15 text-sky-300">${String(r.d).padStart(2, "0")}/${String(m + 1).padStart(2, "0")} · <span class="capitalize">${r.wd}</span></span></td><td class="py-3.5 px-5">${chipsHtml(r.ministros)}</td><td class="py-3.5 px-5 text-slate-300">${r.observacao ? `<span class="inline-block px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-200 border border-amber-400/30 text-xs">${r.observacao}</span>` : "—"}</td></tr>`).join("") : `<tr><td colspan="3" class="py-10 text-center text-sm text-slate-300">Nenhuma data escalada na Salinha neste mês.</td></tr>`;
+        tbody.innerHTML = rows.length ? rows.map((r, i) => {
+          if (isDayOnlyObservacao(r, min)) return renderObservacaoFullRow(r, m, 3);
+          return `<tr class="${i % 2 === 0 ? 'bg-white/[0.03]' : 'bg-white/[0.07]'} hover:bg-white/[0.12] transition"><td class="py-3.5 px-5 font-bold text-white whitespace-nowrap"><span class="inline-block px-2.5 py-1 rounded-lg bg-slate-950/60 border border-white/15 text-sky-300">${String(r.d).padStart(2, "0")}/${String(m + 1).padStart(2, "0")} · <span class="capitalize">${r.wd}</span></span></td><td class="py-3.5 px-5">${chipsHtml(r.ministros)}</td><td class="py-3.5 px-5 text-slate-300">${r.observacao ? `<span class="inline-block px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-200 border border-amber-400/30 text-xs">${r.observacao}</span>` : "—"}</td></tr>`;
+        }).join("") : `<tr><td colspan="3" class="py-10 text-center text-sm text-slate-300">Nenhuma data escalada na Salinha neste mês.</td></tr>`;
         return;
       }
       thead.innerHTML = `<tr class="bg-slate-950/60 border-b border-white/15 text-xs font-extrabold uppercase tracking-wider text-destaque"><th class="py-3.5 px-5">Data</th><th class="py-3.5 px-5">Escalados</th><th class="py-3.5 px-5">Veste do Dia</th><th class="py-3.5 px-5">Observação</th></tr>`;
-      tbody.innerHTML = rows.length ? rows.map((r, i) => `<tr class="${i % 2 === 0 ? 'bg-white/[0.03]' : 'bg-white/[0.07]'} hover:bg-white/[0.12] transition"><td class="py-3.5 px-5 font-bold text-white whitespace-nowrap"><span class="inline-block px-2.5 py-1 rounded-lg bg-slate-950/60 border border-white/15 text-sky-300">${String(r.d).padStart(2, "0")}/${String(m + 1).padStart(2, "0")} · <span class="capitalize">${r.wd}</span></span></td><td class="py-3.5 px-5">${chipsHtml(r.ministros)}</td><td class="py-3.5 px-5">${r.vestes ? `<span class="inline-block px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 font-semibold text-xs">${r.vestes}</span>` : "—"}</td><td class="py-3.5 px-5 text-slate-300">${r.observacao ? `<span class="inline-block px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-200 border border-amber-400/30 text-xs">${r.observacao}</span>` : "—"}</td></tr>`).join("") : `<tr><td colspan="4" class="py-10 text-center text-sm text-slate-300">Nenhuma data escalada na Dança neste mês.</td></tr>`;
+      tbody.innerHTML = rows.length ? rows.map((r, i) => {
+        if (isDayOnlyObservacao(r, min)) return renderObservacaoFullRow(r, m, 4);
+        return `<tr class="${i % 2 === 0 ? 'bg-white/[0.03]' : 'bg-white/[0.07]'} hover:bg-white/[0.12] transition"><td class="py-3.5 px-5 font-bold text-white whitespace-nowrap"><span class="inline-block px-2.5 py-1 rounded-lg bg-slate-950/60 border border-white/15 text-sky-300">${String(r.d).padStart(2, "0")}/${String(m + 1).padStart(2, "0")} · <span class="capitalize">${r.wd}</span></span></td><td class="py-3.5 px-5">${chipsHtml(r.ministros)}</td><td class="py-3.5 px-5">${r.vestes ? `<span class="inline-block px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 font-semibold text-xs">${r.vestes}</span>` : "—"}</td><td class="py-3.5 px-5 text-slate-300">${r.observacao ? `<span class="inline-block px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-200 border border-amber-400/30 text-xs">${r.observacao}</span>` : "—"}</td></tr>`;
+      }).join("") : `<tr><td colspan="4" class="py-10 text-center text-sm text-slate-300">Nenhuma data escalada na Dança neste mês.</td></tr>`;
     }
 
     function renderAdminCalendar() {
